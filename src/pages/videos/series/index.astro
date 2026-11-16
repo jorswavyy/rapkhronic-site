@@ -1,0 +1,28 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Sample from '../../../components/Sample.astro';
+import { getSorted, getSeries, slugify } from '../../../lib/utils';
+const seriesList = await getSeries();
+const vids = await getSorted('videos');
+---
+<Base title="Video Series" description="Every RapKhronic video series, current and archive.">
+  <section class="page-head">
+    <div class="wrap">
+      <div class="crumbs"><a href="/">Home</a><span>/</span><a href="/videos/">Videos</a><span>/</span>Series</div>
+      <h1 class="display">The <em>Series</em></h1>
+      <p>Every RapKhronic show, from weekly series to archive collections.</p>
+    </div>
+  </section>
+  <section class="section"><div class="wrap">
+    {seriesList.map((s) => {
+      const count = vids.filter((v) => v.data.series === s.data.title).length;
+      return (
+        <a class="list-row card" href={`/videos/series/${s.id}/`}>
+          <div class="frame r-16-9"><img src={s.data.cover ?? '/images/samples/sample-01.jpg'} alt="" loading="lazy" />
+            <div class="badges"><span class="tag">{s.data.status === 'archive' ? 'Archive' : 'Series'}</span><Sample show={s.data.sample} /></div></div>
+          <div><span class="kicker">{count} episode{count === 1 ? '' : 's'}</span><h3 class="display" style="font-family:var(--display);font-weight:400;font-size:48px">{s.data.title}</h3><p>{s.data.description}</p></div>
+        </a>
+      );
+    })}
+  </div></section>
+</Base>

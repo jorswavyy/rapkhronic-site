@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import VideoCard from '../../components/VideoCard.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import { getSorted, getSeries, slugify } from '../../lib/utils';
+const items = await getSorted('videos');
+const seriesList = await getSeries();
+const lead = items.find((v) => v.data.featured) ?? items[0];
+---
+<Base title="Videos" description="Studio Cookups, Beat Breakdowns, interviews and more from RapKhronic TV.">
+  <section class="page-head">
+    <div class="wrap">
+      <div class="crumbs"><a href="/">Home</a><span>/</span>Videos</div>
+      <h1 class="display">RapKhronic <em>TV</em></h1>
+      <p>Studio cookups, beat breakdowns, interviews and live sessions, all in one place.</p>
+      <div class="subnav">
+        <a class="pill active" href="/videos/">All</a>
+        {seriesList.map((s) => <a class="pill" href={`/videos/series/${s.id}/`}>{s.data.title}</a>)}
+        <a class="pill" href="/videos/series/">All Series →</a>
+      </div>
+    </div>
+  </section>
+  {lead && <section class="section"><div class="wrap" style="max-width:1100px"><VideoCard item={lead} big /></div></section>}
+  {seriesList.map((s) => {
+    const eps = items.filter((v) => v.data.series === s.data.title).slice(0, 4);
+    return eps.length > 0 && (
+      <section class="section">
+        <div class="wrap">
+          <SectionHead title={s.data.title} accent={s.data.status === 'archive' ? '(Archive)' : ''} href={`/videos/series/${s.id}/`} more="Full series" />
+          <div class="grid g-4">{eps.map((v) => <VideoCard item={v} />)}</div>
+        </div>
+      </section>
+    );
+  })}
+</Base>

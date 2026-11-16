@@ -1,0 +1,20 @@
+{
+  "siteName": "RAPKHRONIC",
+  "tagline": "The Hip-Hop Source",
+  "description": "RapKhronic is a hip-hop and music media outlet: news, reviews, interviews, concert photography, studio cookups, beat breakdowns and short-form video.",
+  "contactEmail": "hello@rapkhronic.com",
+  "breakingTicker": [
+    "SAMPLE: This is the breaking-news ticker. Edit it in the admin under Site Settings.",
+    "SAMPLE: New Studio Cookup drops Friday",
+    "SAMPLE: Photo coverage from this weekend's show is live",
+    "SAMPLE: Submit your music for a Beat Breakdown"
+  ],
+  "socials": {
+    "instagram": "https://instagram.com/rapkhronic_",
+    "youtube": "https://youtube.com/@rapkhronic",
+    "tiktok": "https://tiktok.com/@rapkhronic",
+    "x": "https://x.com/rapkhronic",
+    "facebook": "https://facebook.com/rapkhronic",
+    "spotify": ""
+  }
+}

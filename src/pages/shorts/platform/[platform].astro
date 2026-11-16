@@ -1,0 +1,28 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ShortCard from '../../../components/ShortCard.astro';
+import taxonomy from '../../../data/taxonomy.json';
+import { getSorted, slugify } from '../../../lib/utils';
+export async function getStaticPaths() {
+  const all = await getSorted('shorts');
+  const cats = new Set([...taxonomy.shortPlatforms, ...all.map((a) => a.data.platform)]);
+  return [...cats].map((c) => ({ params: { platform: slugify(c) }, props: { name: c, items: all.filter((a) => a.data.platform === c) } }));
+}
+const { name, items } = Astro.props;
+const current = Astro.params.platform;
+---
+<Base title={name}>
+  <section class="page-head">
+    <div class="wrap">
+      <div class="crumbs"><a href="/">Home</a><span>/</span><a href="/shorts/">Shorts</a><span>/</span>{name}</div>
+      <h1 class="display">{name}</h1>
+      <div class="subnav">
+        <a class="pill" href="/shorts/">All</a>
+        {taxonomy.shortPlatforms.map((c) => <a class:list={['pill', { active: slugify(c) === current }]} href={`/shorts/platform/${slugify(c)}/`}>{c}</a>)}
+      </div>
+    </div>
+  </section>
+  <section class="section"><div class="wrap">
+    {items.length ? <div class="grid g-4 keep-2">{items.map((s) => <ShortCard item={s} />)}</div> : <div class="empty">No {name} posts yet.</div>}
+  </div></section>
+</Base>

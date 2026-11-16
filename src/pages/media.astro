@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionHead from '../components/SectionHead.astro';
+import VideoCard from '../components/VideoCard.astro';
+import ShortCard from '../components/ShortCard.astro';
+import GalleryCard from '../components/GalleryCard.astro';
+import settings from '../data/settings.json';
+import { getSorted } from '../lib/utils';
+const videos = (await getSorted('videos')).slice(0, 4);
+const shorts = (await getSorted('shorts')).slice(0, 4);
+const galleries = (await getSorted('photography')).slice(0, 3);
+---
+<Base title="Media" description="All RapKhronic media in one place, plus press and partnership info.">
+  <section class="page-head">
+    <div class="wrap">
+      <div class="crumbs"><a href="/">Home</a><span>/</span>Media</div>
+      <h1 class="display">The <em>Media</em> Hub</h1>
+      <p>Every video, short and photo gallery in one place, plus our media kit for brands, labels and publicists.</p>
+      <div class="subnav"><a class="pill" href="#videos">Videos</a><a class="pill" href="#shorts">Shorts</a><a class="pill" href="#photos">Photos</a><a class="pill" href="#kit">Media Kit</a></div>
+    </div>
+  </section>
+  <section class="section" id="videos"><div class="wrap"><SectionHead title="Latest" accent="Videos" href="/videos/" /><div class="grid g-4">{videos.map((v) => <VideoCard item={v} />)}</div></div></section>
+  <section class="section" id="shorts"><div class="wrap"><SectionHead title="Shorts" accent="& Reels" href="/shorts/" /><div class="grid g-4 keep-2">{shorts.map((s) => <ShortCard item={s} />)}</div></div></section>
+  <section class="section" id="photos"><div class="wrap"><SectionHead title="Photo" accent="Galleries" href="/photography/" /><div class="grid g-3">{galleries.map((g) => <GalleryCard item={g} />)}</div></div></section>
+  <section class="section" id="kit"><div class="wrap static">
+    <SectionHead title="Media" accent="Kit" />
+    <p class="notice"><b>Sample numbers.</b> Update these with your real audience stats before sharing.</p>
+    <div class="stat-grid">
+      <div><b>00K</b><span>Monthly readers</span></div>
+      <div><b>00K</b><span>YouTube subscribers</span></div>
+      <div><b>00K</b><span>Instagram followers</span></div>
+      <div><b>00K</b><span>TikTok followers</span></div>
+    </div>
+    <p style="color:#cfc8c0">RapKhronic partners with artists, labels, venues and brands on coverage, premieres, sponsored series and live event photography. Press credentials, interview requests and partnership inquiries go to <a style="color:var(--red)" href={`mailto:${settings.contactEmail}`}>{settings.contactEmail}</a>.</p>
+    <a class="btn" href="/contact/">Work with us</a>
+  </div></section>
+</Base>

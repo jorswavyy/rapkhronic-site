@@ -1,0 +1,35 @@
+---
+import settings from '../data/settings.json';
+import { socialLabels } from '../data/nav';
+import Icon from './Icon.astro';
+const socials = Object.entries(settings.socials).filter(([, v]) => v);
+const handle = (url: string) => '@' + (url.split('/').filter(Boolean).pop() ?? '').replace('@', '');
+---
+<section class="section" id="join">
+  <div class="wrap">
+    <div class="join">
+      <div class="news">
+        <span class="kicker" style="color:#000">Newsletter</span>
+        <h2 class="display">Stay Khronic.</h2>
+        <p>The week in hip-hop — new drops, exclusive photo coverage, studio cookups and beat breakdowns — straight to your inbox. No spam.</p>
+        <!-- Netlify Forms picks this up automatically once deployed on Netlify (free tier). -->
+        <form name="newsletter" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="newsletter" />
+          <p hidden><label>Leave empty <input name="bot-field" /></label></p>
+          <label class="sr-only" for="nl-email">Email</label>
+          <input id="nl-email" type="email" name="email" placeholder="Your email address" required />
+          <button class="btn" type="submit">Sign up</button>
+        </form>
+      </div>
+      <div class="follow">
+        <span class="kicker">Follow</span>
+        <h2 class="display">Tap In.</h2>
+        <div class="follow-grid">
+          {socials.map(([k, v]) => (
+            <a href={v} target="_blank" rel="noopener"><Icon name={k} /><span>{socialLabels[k] ?? k}<small>{handle(v)}</small></span></a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

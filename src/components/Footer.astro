@@ -1,0 +1,48 @@
+---
+import settings from '../data/settings.json';
+import taxonomy from '../data/taxonomy.json';
+import { socialLabels } from '../data/nav';
+import { slugify, getSeries } from '../lib/utils';
+const seriesList = await getSeries();
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+const socials = Object.entries(settings.socials).filter(([, v]) => v);
+---
+<footer class="footer">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="f-brand"><img src="/images/rapkhronic-logo-240.png" width="88" height="88" alt="RapKhronic logo" loading="lazy" /><Logo /></div>
+        <p>{settings.description}</p>
+        <div class="socials">
+          {socials.map(([k, v]) => <a href={v} target="_blank" rel="noopener" aria-label={socialLabels[k] ?? k}><Icon name={k} /></a>)}
+        </div>
+      </div>
+      <div>
+        <h4>Read</h4>
+        <ul>{taxonomy.articleCategories.map((c) => <li><a href={`/articles/category/${slugify(c)}/`}>{c}</a></li>)}</ul>
+      </div>
+      <div>
+        <h4>Watch</h4>
+        <ul>
+          {seriesList.map((c) => <li><a href={`/videos/series/${c.id}/`}>{c.data.title}</a></li>)}
+          <li><a href="/shorts/">Shorts &amp; Reels</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>RapKhronic</h4>
+        <ul>
+          <li><a href="/photography/">Photography</a></li>
+          <li><a href="/media/">Media &amp; Press Kit</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact / Submit Music</a></li>
+          <li><a href="/admin/">Admin Login</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© {new Date().getFullYear()} RapKhronic Media. All rights reserved.</span>
+      <span>{settings.tagline}</span>
+    </div>
+  </div>
+</footer>

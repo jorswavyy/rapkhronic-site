@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import GalleryCard from '../../components/GalleryCard.astro';
+import taxonomy from '../../data/taxonomy.json';
+import { getSorted, slugify } from '../../lib/utils';
+const items = await getSorted('photography');
+const [lead, ...rest] = items;
+---
+<Base title="Photography" description="Concert, festival and studio photography by RapKhronic.">
+  <section class="page-head">
+    <div class="wrap">
+      <div class="crumbs"><a href="/">Home</a><span>/</span>Photography</div>
+      <h1 class="display">Through The <em>Lens</em></h1>
+      <p>Front-row concert coverage, festivals, studio sessions and events, shot by RapKhronic.</p>
+      <div class="subnav">
+        <a class="pill active" href="/photography/">All</a>
+        {taxonomy.photoCategories.map((c) => <a class="pill" href={`/photography/category/${slugify(c)}/`}>{c}</a>)}
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      {lead && <div class="lead-row"><GalleryCard item={lead} big /><div class="grid" style="align-content:start">{rest.slice(0, 1).map((g) => <GalleryCard item={g} />)}</div></div>}
+      <div class="grid g-3">{rest.slice(1).map((g) => <GalleryCard item={g} />)}</div>
+    </div>
+  </section>
+</Base>

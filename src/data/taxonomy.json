@@ -1,0 +1,20 @@
+{
+  "articleCategories": [
+    "News",
+    "Reviews",
+    "Interviews",
+    "Features",
+    "Film & TV"
+  ],
+  "photoCategories": [
+    "Concerts",
+    "Festivals",
+    "Studio Sessions",
+    "Red Carpet & Events"
+  ],
+  "shortPlatforms": [
+    "YouTube Shorts",
+    "Instagram Reels",
+    "TikTok"
+  ]
+}

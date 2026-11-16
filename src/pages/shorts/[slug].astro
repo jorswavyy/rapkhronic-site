@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import ShortCard from '../../components/ShortCard.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import Embed from '../../components/Embed.astro';
+import Sample from '../../components/Sample.astro';
+import { getSorted, fmtDate, slugify } from '../../lib/utils';
+export async function getStaticPaths() {
+  const all = await getSorted('shorts');
+  return all.map((s) => ({ params: { slug: s.id }, props: { item: s, all } }));
+}
+const { item, all } = Astro.props;
+const d = item.data;
+const more = all.filter((s) => s.id !== item.id).slice(0, 4);
+---
+<Base title={d.title} description={d.caption} image={d.thumbnail}>
+  <section class="section">
+    <div class="wrap" style="text-align:center">
+      <div class="crumbs"><a href="/">Home</a><span>/</span><a href="/shorts/">Shorts</a><span>/</span><a href={`/shorts/platform/${slugify(d.platform)}/`}>{d.platform}</a></div>
+      <Embed url={d.url} poster={d.thumbnail} title={d.title} vertical />
+      <div style="margin-top:20px"><span class="tag">{d.platform}</span> <Sample show={d.sample} /></div>
+      <h1 class="display" style="font-size:clamp(36px,5vw,60px);margin:12px 0 8px">{d.title}</h1>
+      <div class="meta">{fmtDate(d.date)}</div>
+      {d.caption && <p style="color:var(--muted);max-width:60ch;margin:12px auto">{d.caption}</p>}
+    </div>
+  </section>
+  <section class="section"><div class="wrap">
+    <SectionHead title="More" accent="Shorts" href="/shorts/" />
+    <div class="grid g-4 keep-2">{more.map((s) => <ShortCard item={s} />)}</div>
+  </div></section>
+</Base>

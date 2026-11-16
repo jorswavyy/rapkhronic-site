@@ -1,0 +1,78 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import GalleryCard from '../../components/GalleryCard.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import Sample from '../../components/Sample.astro';
+import { getSorted, fmtDate, slugify } from '../../lib/utils';
+export async function getStaticPaths() {
+  const all = await getSorted('photography');
+  return all.map((g) => ({ params: { slug: g.id }, props: { item: g, all } }));
+}
+const { item, all } = Astro.props;
+const d = item.data;
+const { Content } = await render(item);
+const more = all.filter((g) => g.id !== item.id).slice(0, 3);
+---
+<Base title={d.title} description={d.excerpt} image={d.cover}>
+  <header class="article-head">
+    <div class="crumbs"><a href="/">Home</a><span>/</span><a href="/photography/">Photography</a><span>/</span><a href={`/photography/category/${slugify(d.category)}/`}>{d.category}</a></div>
+    <span class="tag">{d.category}</span> <Sample show={d.sample} />
+    <h1 class="display">{d.title}</h1>
+    <div class="byline">
+      {d.venue && <span class="meta"><b>{d.venue}</b></span>}
+      {d.city && <span class="meta">{d.city}</span>}
+      <span class="meta">{fmtDate(d.date)}</span>
+      <span class="meta">Photos by <b>{d.photographer}</b></span>
+      <span class="meta">{d.photos.length} photos</span>
+    </div>
+  </header>
+  <div class="wrap">
+    <div class="prose" style="max-width:760px;margin:0 auto 32px"><Content /></div>
+    <div class="masonry" id="gallery">
+      {d.photos.map((p, i) => (
+        <figure data-i={i}>
+          <img src={p.image} alt={p.caption ?? ''} loading="lazy" />
+          {p.caption && <figcaption>{p.caption}</figcaption>}
+        </figure>
+      ))}
+    </div>
+  </div>
+  <div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button class="lb-close" aria-label="Close">×</button>
+    <button class="lb-prev" aria-label="Previous">‹</button>
+    <img alt="" />
+    <button class="lb-next" aria-label="Next">›</button>
+    <p></p>
+  </div>
+  <section class="section" style="padding-top:clamp(48px,6vw,80px)">
+    <div class="wrap">
+      <SectionHead title="More" accent="Galleries" href="/photography/" />
+      <div class="grid g-3">{more.map((g) => <GalleryCard item={g} />)}</div>
+    </div>
+  </section>
+</Base>
+<script>
+  const figs = [...document.querySelectorAll<HTMLElement>('#gallery figure')];
+  const lb = document.getElementById('lb')!;
+  const img = lb.querySelector('img')!;
+  const cap = lb.querySelector('p')!;
+  let i = 0;
+  const show = (n: number) => {
+    i = (n + figs.length) % figs.length;
+    const f = figs[i];
+    img.src = f.querySelector('img')!.src;
+    cap.textContent = `${i + 1} / ${figs.length}  ${f.querySelector('figcaption')?.textContent ?? ''}`;
+    lb.classList.add('open');
+  };
+  figs.forEach((f, n) => f.addEventListener('click', () => show(n)));
+  lb.querySelector('.lb-close')!.addEventListener('click', () => lb.classList.remove('open'));
+  lb.querySelector('.lb-prev')!.addEventListener('click', () => show(i - 1));
+  lb.querySelector('.lb-next')!.addEventListener('click', () => show(i + 1));
+  document.addEventListener('keydown', (e) => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') lb.classList.remove('open');
+    if (e.key === 'ArrowLeft') show(i - 1);
+    if (e.key === 'ArrowRight') show(i + 1);
+  });
+</script>

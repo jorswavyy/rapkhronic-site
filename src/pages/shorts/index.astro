@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import ShortCard from '../../components/ShortCard.astro';
+import taxonomy from '../../data/taxonomy.json';
+import { getSorted, slugify } from '../../lib/utils';
+const items = await getSorted('shorts');
+---
+<Base title="Shorts & Reels" description="Quick hits: YouTube Shorts, Instagram Reels and TikToks from RapKhronic.">
+  <section class="page-head">
+    <div class="wrap">
+      <div class="crumbs"><a href="/">Home</a><span>/</span>Shorts</div>
+      <h1 class="display">Shorts <em>&</em> Reels</h1>
+      <p>Quick hits from the studio, the pit and backstage: YouTube Shorts, Instagram Reels and TikToks.</p>
+      <div class="subnav">
+        <a class="pill active" href="/shorts/">All</a>
+        {taxonomy.shortPlatforms.map((c) => <a class="pill" href={`/shorts/platform/${slugify(c)}/`}>{c}</a>)}
+      </div>
+    </div>
+  </section>
+  <section class="section"><div class="wrap">
+    <div class="grid g-4 keep-2">{items.map((s) => <ShortCard item={s} />)}</div>
+  </div></section>
+</Base>

@@ -1,0 +1,19 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { youtubeId } from '../lib/utils';
+import Sample from './Sample.astro';
+import Icon from './Icon.astro';
+interface Props { item: CollectionEntry<'shorts'> }
+const { item } = Astro.props;
+const d = item.data;
+const id = youtubeId(d.url);
+const thumb = d.thumbnail || (id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : '/images/samples/sample-vertical-01.jpg');
+---
+<a class="card short-card" href={`/shorts/${item.id}/`}>
+  <div class="frame r-9-16">
+    <img src={thumb} alt="" loading="lazy" />
+    <div class="badges"><span class="platform">{d.platform}</span><Sample show={d.sample} /></div>
+    <div class="play"><span style="width:48px;height:48px"><Icon name="play" /></span></div>
+    <div class="over"><h3>{d.title}</h3></div>
+  </div>
+</a>

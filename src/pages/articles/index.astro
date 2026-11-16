@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import taxonomy from '../../data/taxonomy.json';
+import { getSorted, slugify } from '../../lib/utils';
+const items = await getSorted('articles');
+const [lead, ...rest] = items;
+---
+<Base title="News & Articles" description="Hip-hop news, album reviews, interviews and features from RapKhronic.">
+  <section class="page-head">
+    <div class="wrap">
+      <div class="crumbs"><a href="/">Home</a><span>/</span>Articles</div>
+      <h1 class="display">News <em>&</em> Stories</h1>
+      <p>Breaking news, album reviews, in-depth interviews and features from the culture.</p>
+      <div class="subnav">
+        <a class="pill active" href="/articles/">All</a>
+        {taxonomy.articleCategories.map((c) => <a class="pill" href={`/articles/category/${slugify(c)}/`}>{c}</a>)}
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      {lead && (
+        <div class="lead-row">
+          <ArticleCard item={lead} big ratio="r-16-9" />
+          <div class="grid" style="align-content:start">
+            {rest.slice(0, 2).map((a) => <ArticleCard item={a} ratio="r-16-9" excerpt={false} />)}
+          </div>
+        </div>
+      )}
+      <SectionHead title="More" accent="Stories" />
+      <div class="grid g-3">{rest.slice(2).map((a) => <ArticleCard item={a} />)}</div>
+    </div>
+  </section>
+</Base>

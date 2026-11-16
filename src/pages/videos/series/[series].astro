@@ -1,0 +1,29 @@
+---
+import Base from '../../../layouts/Base.astro';
+import VideoCard from '../../../components/VideoCard.astro';
+import Sample from '../../../components/Sample.astro';
+import { getSorted, getSeries, slugify } from '../../../lib/utils';
+export async function getStaticPaths() {
+  const seriesList = await getSeries();
+  const vids = await getSorted('videos');
+  return seriesList.map((s) => ({ params: { series: s.id }, props: { s, seriesList, items: vids.filter((v) => v.data.series === s.data.title) } }));
+}
+const { s, seriesList, items } = Astro.props;
+---
+<Base title={s.data.title} description={s.data.description}>
+  <section class="page-head" style={s.data.cover ? `background:linear-gradient(90deg,rgba(10,10,10,.97) 35%,rgba(10,10,10,.6)),url(${s.data.cover}) center/cover` : ''}>
+    <div class="wrap">
+      <div class="crumbs"><a href="/">Home</a><span>/</span><a href="/videos/">Videos</a><span>/</span><a href="/videos/series/">Series</a><span>/</span>{s.data.title}</div>
+      <span class="tag">{s.data.status === 'archive' ? 'Archive Series' : 'Series'}</span> <Sample show={s.data.sample} />
+      <h1 class="display" style="margin-top:12px">{s.data.title}</h1>
+      {s.data.description && <p>{s.data.description}</p>}
+      <div class="subnav">
+        <a class="pill" href="/videos/">All Videos</a>
+        {seriesList.map((x) => <a class:list={['pill', { active: x.id === s.id }]} href={`/videos/series/${x.id}/`}>{x.data.title}</a>)}
+      </div>
+    </div>
+  </section>
+  <section class="section"><div class="wrap">
+    {items.length ? <div class="grid g-3">{items.map((v) => <VideoCard item={v} />)}</div> : <div class="empty">No episodes yet. Add a video in the admin and pick “{s.data.title}” as its series.</div>}
+  </div></section>
+</Base>

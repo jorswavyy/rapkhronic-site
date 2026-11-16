@@ -1,0 +1,57 @@
+---
+import settings from '../data/settings.json';
+import { nav } from '../data/nav';
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+const path = Astro.url.pathname;
+const today = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+const socials = Object.entries(settings.socials).filter(([, v]) => v);
+---
+<div class="topbar">
+  <div class="wrap">
+    <span class="date">{today}</span>
+    <div class="socials">
+      {socials.map(([k, v]) => <a href={v} target="_blank" rel="noopener" aria-label={k}><Icon name={k} /></a>)}
+    </div>
+  </div>
+</div>
+<header class="masthead">
+  <a href="/" class="brand" aria-label="RapKhronic home">
+    <img class="badge" src="/images/rapkhronic-logo-240.png" width="128" height="128" alt="RapKhronic logo" />
+    <Logo />
+  </a>
+  <div class="tagline">{settings.tagline} · Music · Culture · Film</div>
+</header>
+<nav class="nav" id="nav" aria-label="Main">
+  <div class="wrap">
+    <a href="/" class="mini-logo" aria-label="Home"><img src="/images/rapkhronic-logo-96.png" width="40" height="40" alt="" /><span class="logo">RAPKHRONIC<span class="dot">.</span></span></a>
+    <ul>
+      {nav.map((n) => <li><a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
+    </ul>
+    <div class="actions">
+      <a class="btn subscribe" href="/#join">Subscribe</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu"><Icon name="menu" /></button>
+    </div>
+  </div>
+</nav>
+<div class="ticker" role="region" aria-label="Latest">
+  <div class="wrap">
+    <span class="label">Breaking</span>
+    <div class="track"><div class="items">{settings.breakingTicker.map((t) => <span>{t}</span>)}</div></div>
+  </div>
+</div>
+<div class="drawer" id="drawer">
+  <button class="close" id="drawerClose" aria-label="Close menu">×</button>
+  <nav>
+    <a href="/">Home</a>
+    {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+  </nav>
+</div>
+<script>
+  const nav = document.getElementById('nav')!;
+  const onScroll = () => nav.classList.toggle('stuck', nav.getBoundingClientRect().top <= 0 && window.scrollY > 120);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  const drawer = document.getElementById('drawer')!;
+  document.getElementById('menuBtn')!.addEventListener('click', () => drawer.classList.add('open'));
+  document.getElementById('drawerClose')!.addEventListener('click', () => drawer.classList.remove('open'));
+</script>

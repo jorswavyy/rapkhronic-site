@@ -1,0 +1,38 @@
+---
+// Plays a pasted YouTube / Instagram / TikTok link. YouTube loads only when clicked (fast pages).
+import { embedInfo } from '../lib/utils';
+import Icon from './Icon.astro';
+interface Props { url?: string; poster?: string; title: string; vertical?: boolean }
+const { url, poster, title, vertical = false } = Astro.props;
+const info = embedInfo(url);
+const isVertical = vertical || info?.vertical;
+const img = poster || info?.thumb || '/images/samples/sample-01.jpg';
+---
+<div class={isVertical ? 'vplayer' : 'player'}>
+  {info?.kind === 'youtube' ? (
+    <button class="yt-lazy" data-src={info.src} aria-label={`Play: ${title}`}>
+      <img src={img} alt="" />
+      <div class="play"><span><Icon name="play" /></span></div>
+    </button>
+  ) : info ? (
+    <iframe src={info.src} title={title} loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; clipboard-write" allowfullscreen scrolling="no"></iframe>
+  ) : (
+    <>
+      <img src={img} alt="" style="width:100%;height:100%;object-fit:cover" />
+      <div class="play"><span><Icon name="play" /></span></div>
+      <div class="placeholder-note">{url ? 'This link could not be embedded. Use a full YouTube, Instagram or TikTok video link.' : 'SAMPLE: paste a YouTube, Instagram or TikTok link in the admin and the video plays here.'}</div>
+    </>
+  )}
+</div>
+{url && <p class="meta" style="margin-top:10px"><a href={url} target="_blank" rel="noopener" style="color:var(--red)">Open on {info?.kind ?? 'original site'} ↗</a></p>}
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.yt-lazy').forEach((b) =>
+    b.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = b.dataset.src!;
+      f.allow = 'autoplay; encrypted-media; picture-in-picture';
+      f.allowFullscreen = true;
+      b.replaceWith(f);
+    }, { once: true })
+  );
+</script>

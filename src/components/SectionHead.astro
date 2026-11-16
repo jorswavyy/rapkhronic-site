@@ -1,0 +1,8 @@
+---
+interface Props { title: string; accent?: string; href?: string; more?: string; }
+const { title, accent, href, more = 'View all' } = Astro.props;
+---
+<div class="section-head">
+  <h2>{title} {accent && <em>{accent}</em>}</h2>
+  {href && <a class="more" href={href}>{more} →</a>}
+</div>

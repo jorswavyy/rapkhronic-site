@@ -1,0 +1,30 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ArticleCard from '../../../components/ArticleCard.astro';
+import taxonomy from '../../../data/taxonomy.json';
+import { getSorted, slugify } from '../../../lib/utils';
+export async function getStaticPaths() {
+  const all = await getSorted('articles');
+  const cats = new Set([...taxonomy.articleCategories, ...all.map((a) => a.data.category)]);
+  return [...cats].map((c) => ({ params: { category: slugify(c) }, props: { name: c, items: all.filter((a) => a.data.category === c) } }));
+}
+const { name, items } = Astro.props;
+const current = Astro.params.category;
+---
+<Base title={name} description={`${name} from RapKhronic.`}>
+  <section class="page-head">
+    <div class="wrap">
+      <div class="crumbs"><a href="/">Home</a><span>/</span><a href="/articles/">Articles</a><span>/</span>{name}</div>
+      <h1 class="display">{name}</h1>
+      <div class="subnav">
+        <a class="pill" href="/articles/">All</a>
+        {taxonomy.articleCategories.map((c) => <a class:list={['pill', { active: slugify(c) === current }]} href={`/articles/category/${slugify(c)}/`}>{c}</a>)}
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      {items.length ? <div class="grid g-3">{items.map((a) => <ArticleCard item={a} />)}</div> : <div class="empty">No {name} posts yet. Add one from the admin panel.</div>}
+    </div>
+  </section>
+</Base>

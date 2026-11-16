@@ -1,0 +1,41 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import VideoCard from '../../components/VideoCard.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import Embed from '../../components/Embed.astro';
+import Sample from '../../components/Sample.astro';
+import { getSorted, getSeries, fmtDate, slugify } from '../../lib/utils';
+export async function getStaticPaths() {
+  const all = await getSorted('videos');
+  return all.map((v) => ({ params: { slug: v.id }, props: { item: v, all } }));
+}
+const { item, all } = Astro.props;
+const d = item.data;
+const { Content } = await render(item);
+const seriesEntry = (await getSeries()).find((s) => s.data.title === d.series);
+const seriesHref = seriesEntry ? `/videos/series/${seriesEntry.id}/` : '/videos/series/';
+const sameSeries = all.filter((v) => v.id !== item.id && v.data.series === d.series).slice(0, 4);
+const more = sameSeries.length ? sameSeries : all.filter((v) => v.id !== item.id).slice(0, 4);
+---
+<Base title={d.title} description={d.excerpt} image={d.thumbnail}>
+  <section class="video-band" style="padding:clamp(24px,4vw,48px) 0">
+    <div class="wrap" style="max-width:1100px">
+      <div class="crumbs"><a href="/">Home</a><span>/</span><a href="/videos/">Videos</a><span>/</span><a href={seriesHref}>{d.series}</a></div>
+      <Embed url={d.url} poster={d.thumbnail} title={d.title} />
+      <div style="margin-top:22px">
+        <a class="tag" href={seriesHref}>{d.series}</a> <Sample show={d.sample} />
+        <h1 class="display" style="font-size:clamp(40px,5.5vw,72px);margin:12px 0">{d.title}</h1>
+        <div class="meta">{fmtDate(d.date)}{d.duration && ` · ${d.duration}`}</div>
+        {d.excerpt && <p style="color:#cfc8c0;max-width:70ch">{d.excerpt}</p>}
+        <div class="prose" style="font-size:16px"><Content /></div>
+      </div>
+    </div>
+  </section>
+  <section class="section" style="padding-top:clamp(48px,6vw,80px)">
+    <div class="wrap">
+      <SectionHead title={sameSeries.length ? 'More from' : 'More'} accent={sameSeries.length ? d.series : 'Videos'} href={seriesHref} more="Full series" />
+      <div class="grid g-4">{more.map((v) => <VideoCard item={v} />)}</div>
+    </div>
+  </section>
+</Base>

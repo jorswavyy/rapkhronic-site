@@ -1,0 +1,17 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { fmtDate } from '../lib/utils';
+import Sample from './Sample.astro';
+interface Props { item: CollectionEntry<'photography'>; big?: boolean }
+const { item, big = false } = Astro.props;
+const d = item.data;
+---
+<a class:list={['card', { big }]} href={`/photography/${item.id}/`}>
+  <div class="frame r-4-3">
+    <img src={d.cover} alt="" loading="lazy" />
+    <div class="badges"><span class="tag">{d.category}</span><Sample show={d.sample} /></div>
+    <span class="duration">{d.photos.length} photos</span>
+  </div>
+  <h3>{d.title}</h3>
+  <div class="meta">{[d.venue, d.city].filter(Boolean).join(' · ')} · {fmtDate(d.date)}</div>
+</a>
