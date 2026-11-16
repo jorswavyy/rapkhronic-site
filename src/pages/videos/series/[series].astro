@@ -11,7 +11,7 @@ export async function getStaticPaths() {
 const { s, seriesList, items } = Astro.props;
 ---
 <Base title={s.data.title} description={s.data.description}>
-  <section class="page-head" style={s.data.cover ? `background:linear-gradient(90deg,rgba(10,10,10,.97) 35%,rgba(10,10,10,.6)),url(${s.data.cover}) center/cover` : ''}>
+  <section class="page-head" style={s.data.cover ? `background:linear-gradient(90deg,rgba(0,0,0,.85) 0%,rgba(0,0,0,.55) 45%,rgba(0,0,0,0) 80%),url(${s.data.cover}) center/cover` : ''}>
     <div class="wrap">
       <div class="crumbs"><a href="/">Home</a><span>/</span><a href="/videos/">Videos</a><span>/</span><a href="/videos/series/">Series</a><span>/</span>{s.data.title}</div>
       <span class="tag">{s.data.status === 'archive' ? 'Archive Series' : 'Series'}</span> <Sample show={s.data.sample} />
