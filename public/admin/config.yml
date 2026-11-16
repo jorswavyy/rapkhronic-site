@@ -120,7 +120,8 @@ collections:
         search_fields: [title]
         value_field: title
         display_fields: [title]
-        hint: "Pick the show this belongs to. Create new shows under '📺 Series'."
+        required: false
+        hint: "Pick the show this belongs to (leave empty for a general video). Create new shows under '📺 Series'."
       - { label: "Video Link (YouTube, Instagram or TikTok)", name: url, widget: string, hint: "e.g. https://www.youtube.com/watch?v=XXXXXXXXXXX" }
       - { label: "Custom Thumbnail (optional, YouTube's is used if empty)", name: thumbnail, widget: image, required: false }
       - { label: "Length (e.g. 12:34)", name: duration, widget: string, required: false }

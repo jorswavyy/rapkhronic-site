@@ -12,7 +12,7 @@ const thumb = d.thumbnail || (id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` 
 <a class:list={['card', { big }]} href={`/videos/${item.id}/`}>
   <div class="frame r-16-9">
     <img src={thumb} alt="" loading="lazy" />
-    <div class="badges"><span class="tag">{d.series}</span><Sample show={d.sample} /></div>
+    <div class="badges"><span class="tag">{d.series ?? 'Video'}</span><Sample show={d.sample} /></div>
     <div class="play"><span><Icon name="play" /></span></div>
     {d.duration && <span class="duration">{d.duration}</span>}
   </div>

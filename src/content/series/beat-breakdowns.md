@@ -1,8 +1,8 @@
 ---
 title: "Beat Breakdowns"
-description: "We take apart iconic and new beats layer by layer to show how they were made."
+description: "Inside The Beat: producers break down how the records were made."
 status: "ongoing"
-cover: "/images/samples/sample-07.jpg"
+cover: "/images/youtube/ss2OiC7Nt-k.jpg"
 order: 2
-sample: true
+sample: false
 ---

@@ -84,7 +84,7 @@ const thumbOf = (v: any) => v.data.thumbnail || (youtubeId(v.data.url) ? `https:
                 {v.data.duration && <span class="duration">{v.data.duration}</span>}
               </div>
               <div>
-                <span class="kicker">{v.data.series}</span>
+                <span class="kicker">{v.data.series ?? 'Video'}</span>
                 <h3>{v.data.title}</h3>
                 <div class="meta">{fmtDate(v.data.date)} <Sample show={v.data.sample} /></div>
               </div>
@@ -98,7 +98,7 @@ const thumbOf = (v: any) => v.data.thumbnail || (youtubeId(v.data.url) ? `https:
   <section class="section" style="padding-top:clamp(40px,6vw,72px)">
     <div class="wrap">
       <SectionHead title="Shorts" accent="& Reels" href="/shorts/" />
-      <div class="shorts-row">{shorts.map((s) => <ShortCard item={s} />)}</div>
+      <div class="shorts-row">{shorts.slice(0, 12).map((s) => <ShortCard item={s} />)}</div>
     </div>
   </section>
 

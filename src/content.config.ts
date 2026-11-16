@@ -43,7 +43,7 @@ const videos = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/videos' }),
   schema: z.object({
     ...common,
-    series: z.string(), // must match the title of an entry in the Series collection
+    series: z.string().optional(), // title of an entry in the Series collection; empty = general video
     url: z.string().optional(), // paste a YouTube, Instagram or TikTok link
     thumbnail: z.string().optional(),
     duration: z.string().optional(),

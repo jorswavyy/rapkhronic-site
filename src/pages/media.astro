@@ -7,7 +7,7 @@ import GalleryCard from '../components/GalleryCard.astro';
 import settings from '../data/settings.json';
 import { getSorted } from '../lib/utils';
 const videos = (await getSorted('videos')).slice(0, 4);
-const shorts = (await getSorted('shorts')).slice(0, 4);
+const shorts = (await getSorted('shorts')).slice(0, 8);
 const galleries = (await getSorted('photography')).slice(0, 3);
 ---
 <Base title="Media" description="All RapKhronic media in one place, plus press and partnership info.">

@@ -1,8 +1,8 @@
 ---
 title: "Studio Cookups"
-description: "Watch beats get built from scratch: drums, chops, 808s and the final bounce."
+description: "Beats built from scratch in the studio: cook-up sessions, challenges and producer collabs."
 status: "ongoing"
-cover: "/images/samples/sample-04.jpg"
+cover: "/images/youtube/jsp43vwfIw8.jpg"
 order: 1
-sample: true
+sample: false
 ---

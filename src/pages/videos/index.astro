@@ -12,7 +12,7 @@ const lead = items.find((v) => v.data.featured) ?? items[0];
     <div class="wrap">
       <div class="crumbs"><a href="/">Home</a><span>/</span>Videos</div>
       <h1 class="display">RapKhronic <em>TV</em></h1>
-      <p>Studio cookups, beat breakdowns, interviews and live sessions, all in one place.</p>
+      <p>Studio cookups, beat breakdowns, studio sessions and the stories behind the music, straight from the RapKhronic YouTube channel.</p>
       <div class="subnav">
         <a class="pill active" href="/videos/">All</a>
         {seriesList.map((s) => <a class="pill" href={`/videos/series/${s.id}/`}>{s.data.title}</a>)}
@@ -32,4 +32,13 @@ const lead = items.find((v) => v.data.featured) ?? items[0];
       </section>
     );
   })}
+  {(() => {
+    const general = items.filter((v) => !v.data.series || !seriesList.some((s) => s.data.title === v.data.series));
+    return general.length > 0 && (
+      <section class="section"><div class="wrap">
+        <SectionHead title="More" accent="Videos" />
+        <div class="grid g-4">{general.map((v) => <VideoCard item={v} />)}</div>
+      </div></section>
+    );
+  })()}
 </Base>

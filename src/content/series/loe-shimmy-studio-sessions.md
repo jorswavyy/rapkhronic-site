@@ -1,8 +1,8 @@
 ---
 title: "Loe Shimmy Studio Sessions"
-description: "Archive series: behind-the-scenes studio footage. (Sample series. Add the real description and episodes in the admin.)"
+description: "Studio sessions, freestyles, vlogs and behind-the-scenes footage with Loe Shimmy."
 status: "archive"
-cover: "/images/samples/sample-33.jpg"
+cover: "/images/youtube/2h_p-eJXU04.jpg"
 order: 3
-sample: true
+sample: false
 ---

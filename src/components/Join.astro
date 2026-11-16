@@ -3,7 +3,10 @@ import settings from '../data/settings.json';
 import { socialLabels } from '../data/nav';
 import Icon from './Icon.astro';
 const socials = Object.entries(settings.socials).filter(([, v]) => v);
-const handle = (url: string) => '@' + (url.split('/').filter(Boolean).pop() ?? '').replace('@', '');
+const handle = (url: string) => {
+  const last = url.split('/').filter(Boolean).pop() ?? '';
+  return /^UC[\w-]{20,}$/.test(last) ? 'RAPKHRONIC' : '@' + last.replace('@', '');
+};
 ---
 <section class="section" id="join">
   <div class="wrap">
