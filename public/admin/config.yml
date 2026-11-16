@@ -181,7 +181,7 @@ collections:
           - { label: Tagline, name: tagline, widget: string }
           - { label: Site Description (Google/SEO), name: description, widget: text }
           - { label: Contact Email, name: contactEmail, widget: string }
-          - { label: "Breaking News Ticker (top red bar)", name: breakingTicker, widget: list, field: { label: Headline, name: item, widget: string } }
+          - { label: "Just In Ticker (top red bar)", name: justInTicker, widget: list, field: { label: Headline, name: item, widget: string } }
           - label: Social Links (leave blank to hide)
             name: socials
             widget: object

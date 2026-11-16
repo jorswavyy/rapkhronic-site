@@ -54,5 +54,5 @@ These work automatically on Netlify (free plan: 100 submissions a month). See th
 
 - **Videos / Shorts:** paste a YouTube, Instagram Reel or TikTok link and it embeds automatically. For TikTok, use the full link that contains `/video/123…`. Short `vm.tiktok.com` links won't embed.
 - **Series:** create a show once under 📺 Series (for example "Studio Cookups"), then pick it on each video. Each series gets its own page at `/videos/series/<name>`.
-- **Social links, the breaking-news ticker and the contact email** are under ⚙️ Site Settings.
+- **Social links, the Just In ticker and the contact email** are under ⚙️ Site Settings.
 - **Sample content:** every placeholder post has "Sample" in the title and the *Sample* switch turned on. In the admin, use **Filter by → Samples** to find them and delete them as your real posts go up.

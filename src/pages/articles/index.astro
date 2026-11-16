@@ -12,7 +12,7 @@ const [lead, ...rest] = items;
     <div class="wrap">
       <div class="crumbs"><a href="/">Home</a><span>/</span>Articles</div>
       <h1 class="display">News <em>&</em> Stories</h1>
-      <p>Breaking news, album reviews, in-depth interviews and features from the culture.</p>
+      <p>Just In news, album reviews, in-depth interviews and features from the culture.</p>
       <div class="subnav">
         <a class="pill active" href="/articles/">All</a>
         {taxonomy.articleCategories.map((c) => <a class="pill" href={`/articles/category/${slugify(c)}/`}>{c}</a>)}

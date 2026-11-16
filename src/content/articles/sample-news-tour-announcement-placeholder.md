@@ -3,7 +3,7 @@ title: "Sample News: Placeholder Artist Announces 30-City World Tour"
 date: "2026-11-12"
 category: "News"
 author: "RapKhronic Staff"
-excerpt: "A short-form placeholder news post showing how breaking stories display."
+excerpt: "A short-form placeholder news post showing how Just In stories display."
 image: "/images/samples/sample-15.jpg"
 imageCaption: "Sample image (placeholder photo)."
 tags: ["sample", "news"]
