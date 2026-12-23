@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
 ---
 <Base title="About" description="About RapKhronic, the hip-hop source.">
   <section class="page-head">
@@ -23,6 +24,6 @@ import Base from '../layouts/Base.astro';
       <h2>Our Mission</h2>
       <p>Give artists, from underground to platinum, the coverage they deserve, and give fans a home base for the culture.</p>
     </div>
-    <img src="/images/rapkhronic-logo-240.png" width="240" height="240" alt="RapKhronic logo" />
+    <Logo variant="stacked" class="about-logo" loading="lazy" />
   </div></section>
 </Base>

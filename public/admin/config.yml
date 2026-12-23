@@ -28,7 +28,7 @@ local_backend: true
 
 site_url: https://rapkhronic.netlify.app
 display_url: https://rapkhronic.netlify.app
-logo_url: /images/rapkhronic-logo-240.png
+logo_url: /brand/RapKhronic-Logo-Primary-Stacked-on-light.svg
 
 media_folder: public/images/uploads
 public_folder: /images/uploads

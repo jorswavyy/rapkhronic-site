@@ -25,7 +25,7 @@ npm run build        # production build into dist/
 | Categories (articles, photos, short platforms) | `src/data/taxonomy.json` (keep in sync with `public/admin/config.yml`) |
 | Admin config | `public/admin/config.yml` |
 | Uploaded images | `public/images/uploads/` |
-| Logo | `public/images/rapkhronic-logo*.png`, originals in `brand/` |
+| Logo | New "Crest" logo: public/brand/*.svg (horizontal, stacked, emblem); favicons in public/favicon*. Old logo kept in brand/ and public/images/rapkhronic-logo*.png (unused) |
 | Styles / colors | `src/styles/global.css` (`--red`, `--chrome`, fonts) |
 
 Sample images are Picsum (Unsplash-licensed) photos with a duotone treatment, stamped "SAMPLE IMAGE". Replace them with real photos.

@@ -12,7 +12,7 @@ const socials = Object.entries(settings.socials).filter(([, v]) => v);
   <div class="wrap">
     <div class="top">
       <div>
-        <div class="f-brand"><img src="/images/rapkhronic-logo-240.png" width="88" height="88" alt="RapKhronic logo" loading="lazy" /><Logo /></div>
+        <a href="/" class="f-brand" aria-label="RapKhronic home"><Logo variant="stacked" loading="lazy" /></a>
         <p>{settings.description}</p>
         <div class="socials">
           {socials.map(([k, v]) => <a href={v} target="_blank" rel="noopener" aria-label={socialLabels[k] ?? k}><Icon name={k} /></a>)}
