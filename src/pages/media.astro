@@ -3,35 +3,143 @@ import Base from '../layouts/Base.astro';
 import SectionHead from '../components/SectionHead.astro';
 import VideoCard from '../components/VideoCard.astro';
 import ShortCard from '../components/ShortCard.astro';
-import GalleryCard from '../components/GalleryCard.astro';
-import settings from '../data/settings.json';
-import { getSorted } from '../lib/utils';
-const videos = (await getSorted('videos')).slice(0, 4);
-const shorts = (await getSorted('shorts')).slice(0, 8);
-const galleries = (await getSorted('photography')).slice(0, 3);
+import { getSorted, getSeries } from '../lib/utils';
+
+const videos = await getSorted('videos');
+const shorts = await getSorted('shorts');
+const seriesList = await getSeries();
+const lead = videos.find((v) => v.data.featured) ?? videos[0];
+const docs = videos.filter((v) => /documentar/i.test(v.data.title) || /documentar/i.test(v.data.series ?? ''));
+const general = videos.filter((v) => !v.data.series || !seriesList.some((s) => s.data.title === v.data.series));
 ---
-<Base title="Media" description="All RapKhronic media in one place, plus press and partnership info.">
-  <section class="page-head">
+<Base title="Media" description="All RapKhronic video in one place: Studio Cookups, Beat Breakdowns, studio sessions, Loe Shimmy archive, documentaries and Shorts & Reels.">
+  <section class="page-head compact-head media-hub">
     <div class="wrap">
       <div class="crumbs"><a href="/">Home</a><span>/</span>Media</div>
-      <h1 class="display">The <em>Media</em> Hub</h1>
-      <p>Every video, short and photo gallery in one place, plus our media kit for brands, labels and publicists.</p>
-      <div class="subnav"><a class="pill" href="#videos">Videos</a><a class="pill" href="#shorts">Shorts</a><a class="pill" href="#photos">Photos</a><a class="pill" href="#kit">Media Kit</a></div>
+      <h1 class="display">RapKhronic <em>Media</em></h1>
+      <p>Every video in one place: long-form series, studio sessions, the Loe Shimmy archive, documentaries and Shorts &amp; Reels.</p>
+      <div class="subnav media-tabs" id="mediaTabs" aria-label="Media filters">
+        <button type="button" class="pill active" data-filter="all">All</button>
+        {seriesList.map((s) => <button type="button" class="pill" data-filter={s.id}>{s.data.title}</button>)}
+        <button type="button" class="pill" data-filter="documentaries">Documentaries</button>
+        <button type="button" class="pill" data-filter="shorts">Shorts &amp; Reels</button>
+      </div>
     </div>
   </section>
-  <section class="section" id="videos"><div class="wrap"><SectionHead title="Latest" accent="Videos" href="/videos/" /><div class="grid g-4">{videos.map((v) => <VideoCard item={v} />)}</div></div></section>
-  <section class="section" id="shorts"><div class="wrap"><SectionHead title="Shorts" accent="& Reels" href="/shorts/" /><div class="grid g-4 keep-2">{shorts.map((s) => <ShortCard item={s} />)}</div></div></section>
-  <section class="section" id="photos"><div class="wrap"><SectionHead title="Photo" accent="Galleries" href="/photography/" /><div class="grid g-3">{galleries.map((g) => <GalleryCard item={g} />)}</div></div></section>
-  <section class="section" id="kit"><div class="wrap static">
-    <SectionHead title="Media" accent="Kit" />
-    <p class="notice"><b>Sample numbers.</b> Update these with your real audience stats before sharing.</p>
-    <div class="stat-grid">
-      <div><b>00K</b><span>Monthly readers</span></div>
-      <div><b>00K</b><span>YouTube subscribers</span></div>
-      <div><b>00K</b><span>Instagram followers</span></div>
-      <div><b>00K</b><span>TikTok followers</span></div>
+
+  {lead && (
+    <section class="section media-hub media-top" data-block="all"><div class="wrap">
+      <div class="media-feature">
+        <VideoCard item={lead} big />
+        <div class="media-feature-side">
+          <span class="kicker">Latest from the series</span>
+          {videos.filter((v) => v !== lead).slice(0, 3).map((v) => (
+            <a href={`/videos/${v.id}/`} class="card">
+              <div class="frame r-16-9">
+                <img src={v.data.thumbnail || '/images/samples/sample-01.jpg'} alt="" loading="lazy" />
+                {v.data.duration && <span class="duration">{v.data.duration}</span>}
+              </div>
+              <div>
+                <span class="kicker">{v.data.series ?? 'Video'}</span>
+                <h3>{v.data.title}</h3>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div></section>
+  )}
+
+      <section class="section media-hub media-below-sec"><div class="wrap"><div class="media-below">
+        {seriesList.length > 0 && (() => {
+          const s = seriesList[0];
+          const eps = videos.filter((v) => v.data.series === s.data.title).slice(0, 3);
+          return eps.length > 0 && (
+            <div class="media-first-series" data-block={s.id}>
+              <SectionHead title={s.data.title} href={`/videos/series/${s.id}/`} more="Full series" />
+              <div class="grid g-3">{eps.map((v) => <VideoCard item={v} />)}</div>
+            </div>
+          );
+        })()}
+        <div class="media-shorts" id="shorts-preview" data-block="all">
+          <SectionHead title="Shorts" accent="& Reels" href="/shorts/" more="All shorts" />
+          <div class="shorts-row">{shorts.slice(0, 8).map((s) => <ShortCard item={s} />)}</div>
+        </div>
+      </div>
+</div></section>
+
+
+  {seriesList.slice(1).map((s) => {
+    const eps = videos.filter((v) => v.data.series === s.data.title).slice(0, 4);
+    return eps.length > 0 && (
+      <section class="section media-hub" data-block={s.id} id={s.id}>
+        <div class="wrap">
+          <SectionHead title={s.data.title} accent={s.data.status === 'archive' ? '(Archive)' : ''} href={`/videos/series/${s.id}/`} more="Full series" />
+          <div class="grid g-4">{eps.map((v) => <VideoCard item={v} />)}</div>
+        </div>
+      </section>
+    );
+  })}
+
+  {general.length > 0 && (
+    <section class="section media-hub" data-block="more" id="more">
+      <div class="wrap">
+        <SectionHead title="More" accent="Videos" href="/videos/" more="All videos" />
+        <div class="grid g-4">{general.map((v) => <VideoCard item={v} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <section class="section media-hub" data-block="documentaries" id="documentaries">
+    <div class="wrap">
+      <SectionHead title="Documentaries" />
+      {docs.length > 0
+        ? <div class="grid g-4">{docs.map((v) => <VideoCard item={v} />)}</div>
+        : <p class="empty">No documentaries posted yet. New documentary features will appear here.</p>}
     </div>
-    <p style="color:#3d3d3d">RapKhronic partners with artists, labels, venues and brands on coverage, premieres, sponsored series and live event photography. Press credentials, interview requests and partnership inquiries go to <a style="color:var(--red)" href={`mailto:${settings.contactEmail}`}>{settings.contactEmail}</a>.</p>
-    <a class="btn" href="/contact/">Work with us</a>
-  </div></section>
+  </section>
+
+  <section class="section media-hub" data-block="shorts" id="shorts" hidden>
+    <div class="wrap">
+      <SectionHead title="Shorts" accent="& Reels" href="/shorts/" more="All shorts" />
+      <div class="grid g-4 keep-2">{shorts.map((s) => <ShortCard item={s} />)}</div>
+    </div>
+  </section>
 </Base>
+
+<script>
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('#mediaTabs [data-filter]'));
+  const blocks = Array.from(document.querySelectorAll<HTMLElement>('[data-block]'));
+  const valid = tabs.map((t) => t.dataset.filter);
+
+  function apply(filter: string, push: boolean) {
+    if (!valid.includes(filter)) filter = 'all';
+    tabs.forEach((t) => t.classList.toggle('active', t.dataset.filter === filter));
+    blocks.forEach((b) => {
+      const id = b.dataset.block;
+      let show = filter === 'all';
+      if (filter === 'shorts') show = id === 'shorts';
+      else if (filter === 'documentaries') show = id === 'documentaries';
+      else if (filter !== 'all') show = id === filter;
+      // On "All", hide the empty documentaries placeholder so the hub stays clean,
+      // unless it actually has videos.
+      if (filter === 'all' && id === 'documentaries' && !b.querySelector('.card')) show = false;
+      b.hidden = !show;
+    });
+    // Wrapper section: hide it when every block inside it is hidden.
+    document.querySelectorAll<HTMLElement>('.media-below-sec').forEach((w) => {
+      w.hidden = Array.from(w.querySelectorAll<HTMLElement>('[data-block]')).every((b) => b.hidden);
+    });
+    if (push) {
+      const url = new URL(location.href);
+      if (filter === 'all') url.searchParams.delete('filter'); else url.searchParams.set('filter', filter);
+      history.replaceState(null, '', url);
+    }
+  }
+  tabs.forEach((t) => t.addEventListener('click', () => {
+    apply(t.dataset.filter || 'all', true);
+    document.getElementById('mediaTabs')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }));
+  const initial = new URL(location.href).searchParams.get('filter') || (location.hash ? location.hash.slice(1) : 'all');
+  apply(initial, false);
+</script>

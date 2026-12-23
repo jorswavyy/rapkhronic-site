@@ -1,13 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
+import settings from '../data/settings.json';
 ---
-<Base title="About" description="About RapKhronic, the hip-hop source.">
+<Base title="About" description="About RapKhronic, a hip-hop and music media outlet covering music, film and culture.">
   <section class="page-head">
     <div class="wrap">
       <div class="crumbs"><a href="/">Home</a><span>/</span>About</div>
       <h1 class="display">About <em>RapKhronic</em></h1>
-      <p>The hip-hop source for music, culture and film.</p>
+      <p>Music · Film · Culture</p>
     </div>
   </section>
   <section class="section"><div class="wrap static" style="display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;align-items:start">
@@ -25,5 +26,18 @@ import Logo from '../components/Logo.astro';
       <p>Give artists, from underground to platinum, the coverage they deserve, and give fans a home base for the culture.</p>
     </div>
     <Logo variant="stacked" class="about-logo" loading="lazy" />
+  </div></section>
+
+  <section class="section" id="kit"><div class="wrap static">
+    <h2 class="display" style="font-size:clamp(40px,5vw,64px);margin:0 0 14px">Media <em style="font-style:normal;color:var(--red)">&amp; Press Kit</em></h2>
+    <p class="notice"><b>Sample numbers.</b> Update these with your real audience stats before sharing.</p>
+    <div class="stat-grid">
+      <div><b>00K</b><span>Monthly readers</span></div>
+      <div><b>00K</b><span>YouTube subscribers</span></div>
+      <div><b>00K</b><span>Instagram followers</span></div>
+      <div><b>00K</b><span>TikTok followers</span></div>
+    </div>
+    <p style="color:#3d3d3d">RapKhronic partners with artists, labels, venues and brands on coverage, premieres, sponsored series and live event photography. Press credentials, interview requests and partnership inquiries go to <a style="color:var(--red)" href={`mailto:${settings.contactEmail}`}>{settings.contactEmail}</a>.</p>
+    <a class="btn" href="/contact/">Work with us</a>
   </div></section>
 </Base>

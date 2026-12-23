@@ -4,6 +4,7 @@ import { nav } from '../data/nav';
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 const path = Astro.url.pathname;
+const isCurrent = (n: { match: string[] }) => n.match.some((m) => path === m || path.startsWith(m + '/'));
 const today = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
 const socials = Object.entries(settings.socials).filter(([, v]) => v);
 ---
@@ -19,7 +20,7 @@ const socials = Object.entries(settings.socials).filter(([, v]) => v);
   <a href="/" class="brand" aria-label="RapKhronic home">
     <Logo variant="horizontal" class="masthead-logo" loading="eager" />
   </a>
-  <div class="tagline">{settings.tagline} · Music · Culture · Film</div>
+  <div class="tagline">{settings.tagline}</div>
 </header>
 <nav class="nav" id="nav" aria-label="Main">
   <div class="wrap">
@@ -28,7 +29,7 @@ const socials = Object.entries(settings.socials).filter(([, v]) => v);
       <Logo variant="emblem" class="mini-emblem" />
     </a>
     <ul>
-      {nav.map((n) => <li><a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
+      {nav.map((n) => <li><a href={n.href} aria-current={isCurrent(n) ? 'page' : undefined}>{n.label}</a></li>)}
     </ul>
     <div class="actions">
       <a class="btn subscribe" href="/#join">Subscribe</a>

@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import Sample from '../components/Sample.astro';
+import settings from '../data/settings.json';
+import { getSorted, fmtDate } from '../lib/utils';
+const articles = await getSorted('articles');
+const news = articles.filter((a) => a.data.category === 'News');
+const more = articles.filter((a) => a.data.category !== 'News').slice(0, 4);
+---
+<Base title="News" description="Just In music news from RapKhronic: releases, tours, drops and updates from the culture.">
+  <section class="page-head">
+    <div class="wrap">
+      <div class="crumbs"><a href="/">Home</a><span>/</span>News</div>
+      <h1 class="display">Just <em>In</em></h1>
+      <p>The latest music news, drops and updates, as they happen.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap news-layout">
+      <div class="news-feed">
+        {news.length === 0 && <div class="empty">No news posts yet.</div>}
+        {news.map((a) => (
+          <article class="news-post">
+            <div class="news-post-head">
+              <span class="news-avatar">RK</span>
+              <div>
+                <b>rapkhronic_</b>
+                <span class="meta">{fmtDate(a.data.date)}</span>
+              </div>
+              <span class="tag">Just In</span>
+            </div>
+            <a class="frame r-4-5 news-img" href={`/articles/${a.id}/`}>
+              <img src={a.data.image} alt="" loading="lazy" />
+            </a>
+            <div class="news-post-body">
+              <div class="badges-inline"><span class="kicker">{a.data.category}</span> <Sample show={a.data.sample} /></div>
+              <h2><a href={`/articles/${a.id}/`}>{a.data.title}</a></h2>
+              <p>{a.data.excerpt}</p>
+              <a class="more-link" href={`/articles/${a.id}/`}>Read the full story →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+      <aside class="news-side">
+        <div class="side-title">Just In Updates</div>
+        <ul class="justin-list">
+          {settings.justInTicker.map((t) => <li>{t}</li>)}
+        </ul>
+        <div class="side-title" style="margin-top:32px">More Stories</div>
+        <ul class="side-stories">
+          {more.map((a) => (
+            <li><a href={`/articles/${a.id}/`}>
+              <span class="kicker">{a.data.category}</span>
+              <h3>{a.data.title}</h3>
+              <span class="meta">{fmtDate(a.data.date)}</span>
+            </a></li>
+          ))}
+        </ul>
+        <a class="btn" href="/stories/" style="margin-top:18px">All Stories</a>
+      </aside>
+    </div>
+  </section>
+</Base>

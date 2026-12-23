@@ -1,0 +1,120 @@
+---
+import Base from '../layouts/Base.astro';
+import Sample from '../components/Sample.astro';
+import { getSorted, fmtDate } from '../lib/utils';
+
+const articles = await getSorted('articles');
+const galleries = await getSorted('photography');
+
+type Item = {
+  href: string; img: string; title: string; excerpt?: string; date: Date; label: string;
+  groups: string[]; sample: boolean; meta: string; photos?: number;
+};
+
+const items: Item[] = [
+  ...articles.map((a) => {
+    const groups = ['all'];
+    if (a.data.featured || a.data.category === 'Features' || /cover story/i.test(a.data.title)) groups.push('cover');
+    if (a.data.category === 'Interviews') groups.push('interviews');
+    if (a.data.category === 'Reviews') groups.push('reviews');
+    return {
+      href: `/articles/${a.id}/`, img: a.data.image, title: a.data.title, excerpt: a.data.excerpt,
+      date: a.data.date, label: a.data.featured ? 'Cover Story' : a.data.category, groups,
+      sample: a.data.sample, meta: `By ${a.data.author} · ${fmtDate(a.data.date)}`,
+    };
+  }),
+  ...galleries.map((g) => ({
+    href: `/photography/${g.id}/`, img: g.data.cover, title: g.data.title, excerpt: g.data.excerpt,
+    date: g.data.date, label: 'Photo Essay', groups: ['all', 'photos'], sample: g.data.sample,
+    meta: [g.data.venue, g.data.city, fmtDate(g.data.date)].filter(Boolean).join(' · '), photos: g.data.photos.length,
+  })),
+].sort((a, b) => b.date.valueOf() - a.date.valueOf());
+
+const tabs = [
+  { id: 'all', label: 'All' },
+  { id: 'cover', label: 'Cover Stories' },
+  { id: 'interviews', label: 'Interviews' },
+  { id: 'reviews', label: 'Reviews' },
+  { id: 'photos', label: 'Photo Essays' },
+];
+const lead = items.find((i) => i.groups.includes('cover')) ?? items[0];
+---
+<Base title="Stories" description="Cover stories, interviews, reviews, features and photo essays from RapKhronic.">
+  <section class="page-head compact-head stories-hub">
+    <div class="wrap">
+      <div class="crumbs"><a href="/">Home</a><span>/</span>Stories</div>
+      <h1 class="display">Stor<em>ies</em></h1>
+      <p>Cover stories, interviews, reviews, features and concert photography, all in one place.</p>
+      <div class="subnav" id="storyTabs" role="tablist" aria-label="Story filters">
+        {tabs.map((t, i) => <button type="button" class:list={['pill', { active: i === 0 }]} data-filter={t.id} role="tab" aria-selected={i === 0 ? 'true' : 'false'}>{t.label}</button>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section stories-hub">
+    <div class="wrap">
+      {lead && (
+        <a class="story-lead" href={lead.href} data-lead>
+          <div class="frame r-16-9">
+            <img src={lead.img} alt="" />
+            <div class="badges"><span class="tag">{lead.label}</span><Sample show={lead.sample} /></div>
+          </div>
+          <div class="story-lead-body">
+            <span class="kicker">{lead.label}</span>
+            <h2 class="display">{lead.title}</h2>
+            {lead.excerpt && <p>{lead.excerpt}</p>}
+            <div class="meta">{lead.meta}</div>
+          </div>
+        </a>
+      )}
+
+      <div class="story-grid" id="storyGrid">
+        {items.filter((i) => i !== lead).map((i) => (
+          <a class="card story-card" href={i.href} data-groups={i.groups.join(' ')}>
+            <div class="frame r-4-3">
+              <img src={i.img} alt="" loading="lazy" />
+              <div class="badges"><span class="tag">{i.label}</span><Sample show={i.sample} /></div>
+              {i.photos !== undefined && <span class="duration">{i.photos} photos</span>}
+            </div>
+            <h3>{i.title}</h3>
+            {i.excerpt && <p>{i.excerpt}</p>}
+            <div class="meta">{i.meta}</div>
+          </a>
+        ))}
+      </div>
+      <p class="empty" id="storyEmpty" hidden>Nothing here yet. Check back soon.</p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('#storyTabs [data-filter]'));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('#storyGrid [data-groups]'));
+  const lead = document.querySelector<HTMLElement>('[data-lead]');
+  const empty = document.getElementById('storyEmpty');
+  const valid = tabs.map((t) => t.dataset.filter);
+
+  function apply(filter: string, push: boolean) {
+    if (!valid.includes(filter)) filter = 'all';
+    tabs.forEach((t) => {
+      const on = t.dataset.filter === filter;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    let shown = 0;
+    cards.forEach((c) => {
+      const on = (c.dataset.groups || '').split(' ').includes(filter);
+      c.hidden = !on;
+      if (on) shown++;
+    });
+    if (lead) lead.hidden = filter !== 'all';
+    if (empty) empty.hidden = shown > 0 || (filter === 'all' && !!lead);
+    if (push) {
+      const url = new URL(location.href);
+      if (filter === 'all') url.searchParams.delete('filter'); else url.searchParams.set('filter', filter);
+      history.replaceState(null, '', url);
+    }
+  }
+  tabs.forEach((t) => t.addEventListener('click', () => apply(t.dataset.filter || 'all', true)));
+  apply(new URL(location.href).searchParams.get('filter') || 'all', false);
+</script>

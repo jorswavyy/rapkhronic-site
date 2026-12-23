@@ -1,6 +1,5 @@
 ---
 import settings from '../data/settings.json';
-import taxonomy from '../data/taxonomy.json';
 import { socialLabels } from '../data/nav';
 import { slugify, getSeries } from '../lib/utils';
 const seriesList = await getSeries();
@@ -19,22 +18,29 @@ const socials = Object.entries(settings.socials).filter(([, v]) => v);
         </div>
       </div>
       <div>
-        <h4>Read</h4>
-        <ul>{taxonomy.articleCategories.map((c) => <li><a href={`/articles/category/${slugify(c)}/`}>{c}</a></li>)}</ul>
+        <h4>News</h4>
+        <ul>
+          <li><a href="/news/">Just In News</a></li>
+          <li><a href="/stories/">Stories</a></li>
+          <li><a href="/stories/?filter=cover">Cover Stories</a></li>
+          <li><a href="/stories/?filter=interviews">Interviews</a></li>
+          <li><a href="/stories/?filter=reviews">Reviews</a></li>
+          <li><a href="/stories/?filter=photos">Photo Essays</a></li>
+        </ul>
       </div>
       <div>
-        <h4>Watch</h4>
+        <h4>Media</h4>
         <ul>
           {seriesList.map((c) => <li><a href={`/videos/series/${c.id}/`}>{c.data.title}</a></li>)}
           <li><a href="/shorts/">Shorts &amp; Reels</a></li>
+          <li><a href="/media/">All Media</a></li>
         </ul>
       </div>
       <div>
         <h4>RapKhronic</h4>
         <ul>
-          <li><a href="/photography/">Photography</a></li>
-          <li><a href="/media/">Media &amp; Press Kit</a></li>
           <li><a href="/about/">About</a></li>
+          <li><a href="/about/#kit">Media &amp; Press Kit</a></li>
           <li><a href="/contact/">Contact / Submit Music</a></li>
           <li><a href="/admin/">Admin Login</a></li>
         </ul>

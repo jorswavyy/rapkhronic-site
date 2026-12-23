@@ -1,4 +1,4 @@
-# RAPKHRONIC: The Hip-Hop Source (website v1)
+# RAPKHRONIC (website v1)
 
 A music-first media outlet site: Articles, Photography, Videos (with Series), Shorts/Reels, Media hub, About, and Contact.
 It's a static site built with **Astro**, posts are made through the **Decap CMS** admin at `/admin`, and it hosts **free on Netlify**.

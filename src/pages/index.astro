@@ -62,14 +62,14 @@ const thumbOf = (v: any) => v.data.thumbnail || (youtubeId(v.data.url) ? `https:
 
   <section class="section">
     <div class="wrap">
-      <SectionHead title="Latest" accent="News" href="/articles/" />
+      <SectionHead title="Latest" accent="News" href="/news/" />
       <div class="grid g-4 compact-m">{latest.map((a) => <ArticleCard item={a} />)}</div>
     </div>
   </section>
 
   <section class="section video-band" style="padding-top:clamp(40px,6vw,72px)">
     <div class="wrap">
-      <SectionHead title="Watch" accent="RapKhronic TV" href="/videos/" more="All videos" />
+      <SectionHead title="Watch" accent="RapKhronic TV" href="/media/" more="All media" />
       <div class="series-pills">
         {seriesList.map((s) => <a class="pill" href={`/videos/series/${s.id}/`}>{s.data.title}</a>)}
       </div>
@@ -97,14 +97,14 @@ const thumbOf = (v: any) => v.data.thumbnail || (youtubeId(v.data.url) ? `https:
 
   <section class="section" style="padding-top:clamp(40px,6vw,72px)">
     <div class="wrap">
-      <SectionHead title="Shorts" accent="& Reels" href="/shorts/" />
+      <SectionHead title="Shorts" accent="& Reels" href="/media/?filter=shorts" />
       <div class="shorts-row">{shorts.slice(0, 12).map((s) => <ShortCard item={s} />)}</div>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <SectionHead title="Through the" accent="Lens" href="/photography/" more="All galleries" />
+      <SectionHead title="Through the" accent="Lens" href="/stories/?filter=photos" more="All photo essays" />
       <div class="photo-strip">
         {strip.map((p) => (
           <a href={p.href}>
@@ -118,7 +118,7 @@ const thumbOf = (v: any) => v.data.thumbnail || (youtubeId(v.data.url) ? `https:
 
   <section class="section">
     <div class="wrap">
-      <SectionHead title="Reviews &" accent="Interviews" href="/articles/category/reviews/" />
+      <SectionHead title="Reviews &" accent="Interviews" href="/stories/?filter=reviews" />
       <div class="grid g-3 compact-m">{reviews.map((a) => <ArticleCard item={a} ratio="r-4-3" />)}</div>
     </div>
   </section>
