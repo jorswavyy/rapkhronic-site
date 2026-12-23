@@ -28,7 +28,7 @@ const more = sameSeries.length ? sameSeries : all.filter((v) => v.id !== item.id
         <a class="tag" href={seriesHref}>{seriesName}</a> <Sample show={d.sample} />
         <h1 class="display" style="font-size:clamp(40px,5.5vw,72px);margin:12px 0">{d.title}</h1>
         <div class="meta">{fmtDate(d.date)}{d.duration && ` · ${d.duration}`}</div>
-        {d.excerpt && !item.body?.trim() && <p style="color:#d4d4d4;max-width:70ch">{d.excerpt}</p>}
+        {d.excerpt && !item.body?.trim() && <p style="color:#3d3d3d;max-width:70ch">{d.excerpt}</p>}
         <div class="prose" style="font-size:16px"><Content /></div>
       </div>
     </div>

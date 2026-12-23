@@ -1,5 +1,5 @@
 ---
-// "The Crest" official logo (on-dark versions). Never stretch, tilt, recolor or add effects.
+// "The Crest" official logo (on-light versions, for the white magazine theme). Never stretch, tilt, recolor or add effects.
 interface Props {
   variant?: 'horizontal' | 'stacked' | 'emblem';
   class?: string;
@@ -7,9 +7,9 @@ interface Props {
 }
 const { variant = 'horizontal', class: cls, loading } = Astro.props;
 const files = {
-  horizontal: { src: '/brand/RapKhronic-Logo-Horizontal-on-dark.svg', w: 1972, h: 688 },
-  stacked: { src: '/brand/RapKhronic-Logo-Primary-Stacked-on-dark.svg', w: 809, h: 848 },
-  emblem: { src: '/brand/RapKhronic-Logo-Emblem-on-dark.svg', w: 570, h: 688 },
+  horizontal: { src: '/brand/RapKhronic-Logo-Horizontal-on-light.svg', w: 1972, h: 688 },
+  stacked: { src: '/brand/RapKhronic-Logo-Primary-Stacked-on-light.svg', w: 809, h: 848 },
+  emblem: { src: '/brand/RapKhronic-Logo-Emblem-on-light.svg', w: 570, h: 688 },
 };
 const f = files[variant];
 ---
