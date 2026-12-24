@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
 import settings from '../data/settings.json';
 ---
-<Base title="About" description="About RapKhronic, a hip-hop and music media outlet covering music, film and culture.">
+<Base title="About" description="About RapKhronic — an independent music, film, and culture magazine covering music news across every genre, beat breakdowns, docu-series, in-studio sessions, and artist development stories.">
   <section class="page-head">
     <div class="wrap">
       <div class="crumbs"><a href="/">Home</a><span>/</span>About</div>
@@ -13,31 +13,23 @@ import settings from '../data/settings.json';
   </section>
   <section class="section"><div class="wrap static" style="display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;align-items:start">
     <div class="prose dropcap">
-      <p><b>[Sample About text: edit this page in <code>src/pages/about.astro</code>, or ask your assistant to update it.]</b></p>
-      <p>RapKhronic is an independent media outlet covering hip-hop and music culture: the news, the records, the shows and the people who make it all happen. We cover music first, with film and TV coverage alongside it.</p>
+      <p>RapKhronic is an independent music, film, and culture magazine and media outlet covering music news across every genre. From daily industry updates to raw behind-the-scenes storytelling, we spotlight the artists, producers, and creatives shaping the sound of today.</p>
       <h2>What We Do</h2>
       <ul>
-        <li><b>Articles:</b> Just In news, album reviews, interviews and long-form features.</li>
-        <li><b>Photography:</b> front-row concert and festival coverage, studio sessions and events.</li>
-        <li><b>Video:</b> original series like Studio Cookups and Beat Breakdowns, interviews and live sessions.</li>
-        <li><b>Shorts:</b> quick hits across YouTube Shorts, Instagram Reels and TikTok.</li>
+        <li><b>Music News &amp; Magazine Coverage:</b> Verified news, chart milestones, and culture stories spanning hip-hop, R&amp;B, pop, Latin, Afrobeats, and beyond.</li>
+        <li><b>Beat Breakdowns &amp; In-Studio Content:</b> Unfiltered studio cookups, production breakdowns, and behind-the-boards sessions with the producers making the records.</li>
+        <li><b>Docu-Series &amp; Artist Development Stories:</b> Original series like <em>The Producer's Cut</em> and journey-driven profiles documenting how artists and producers build their craft from the ground up.</li>
+        <li><b>Live Events &amp; Visual Coverage:</b> On-the-ground concert coverage, behind-the-scenes footage, and original photography.</li>
       </ul>
       <h2>Our Mission</h2>
-      <p>Give artists, from underground to platinum, the coverage they deserve, and give fans a home base for the culture.</p>
+      <p>Tell the real story behind the music — giving artists and producers at every stage of their journey the depth they deserve, and giving fans a trusted home for the culture.</p>
     </div>
     <Logo variant="stacked" class="about-logo" loading="lazy" />
   </div></section>
 
   <section class="section" id="kit"><div class="wrap static">
-    <h2 class="display" style="font-size:clamp(40px,5vw,64px);margin:0 0 14px">Media <em style="font-style:normal;color:var(--red)">&amp; Press Kit</em></h2>
-    <p class="notice"><b>Sample numbers.</b> Update these with your real audience stats before sharing.</p>
-    <div class="stat-grid">
-      <div><b>00K</b><span>Monthly readers</span></div>
-      <div><b>00K</b><span>YouTube subscribers</span></div>
-      <div><b>00K</b><span>Instagram followers</span></div>
-      <div><b>00K</b><span>TikTok followers</span></div>
-    </div>
-    <p style="color:#3d3d3d">RapKhronic partners with artists, labels, venues and brands on coverage, premieres, sponsored series and live event photography. Press credentials, interview requests and partnership inquiries go to <a style="color:var(--red)" href={`mailto:${settings.contactEmail}`}>{settings.contactEmail}</a>.</p>
+    <h2 class="display" style="font-size:clamp(40px,5vw,64px);margin:0 0 14px">Press <em style="font-style:normal;color:var(--red)">&amp; Partnerships</em></h2>
+    <p style="color:#3d3d3d">RapKhronic works with artists, producers, labels, venues, and brands on editorial features, studio sessions, docu-series, premieres, and live event coverage. For press credentials, music submissions, interview requests, or partnerships, email <a style="color:var(--red)" href={`mailto:${settings.contactEmail}`}>{settings.contactEmail}</a> or reach out through our Contact page.</p>
     <a class="btn" href="/contact/">Work with us</a>
   </div></section>
 </Base>
