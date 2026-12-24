@@ -71,7 +71,7 @@ const thumbOf = (v: any) => v.data.thumbnail || (youtubeId(v.data.url) ? `https:
     <div class="wrap">
       <SectionHead title="Watch" accent="RapKhronic TV" href="/media/" more="All media" />
       <div class="series-pills">
-        {seriesList.map((s) => <a class="pill" href={`/videos/series/${s.id}/`}>{s.data.title}</a>)}
+        {seriesList.map((s) => <a class="series-link" href={`/videos/series/${s.id}/`}>{s.data.title}</a>)}
       </div>
       <div class="video-feature">
         {featVideo && <VideoCard item={featVideo} big />}

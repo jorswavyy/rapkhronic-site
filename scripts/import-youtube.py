@@ -29,7 +29,7 @@ approx={l.split('|')[0]:l.strip().split('|') for l in open('/tmp/ytm/approx.txt'
 SERIES={
  'Beat Breakdowns':['eIAAtUilw3g','YnlucHxrecA','qSnoV0uJvwM','WfZHif5meCk','ss2OiC7Nt-k','FV1lLNGu_lk','Ztvpfk1_-uw','lM39OL2ZqGs','Ejda-FiJ7Sw','JXJhvMzK7mg'],
  'Studio Cookups':['jsp43vwfIw8','L7BMKNWg8bk','6yh9q_vr05U','Z9QtM9f4_n4','rWlv58xOOIU','soXW0HYlpFk','lVyjP8AvNnk','AH3r-6b_oAI','1GUYm_cmRsM','jDKUzdxDx8I'],
- 'Loe Shimmy Studio Sessions':['0XlyjYl0yHo','2h_p-eJXU04','5T38BOk_2bs','Aj2t-LC1CRY','t5V7_jWDiT0','4Zhu4ff-PDw','52TkxHtbFCY','sMU89d4CqE0','naVrCQbRqKA','nUBz_kl3c_w','_DXCO1TlILI','WEefA1gAYcs','IlWyJG125uE','Wo4HwAQ4S-M'],
+ 'Studio Sessions & Vlogs':['0XlyjYl0yHo','2h_p-eJXU04','5T38BOk_2bs','Aj2t-LC1CRY','t5V7_jWDiT0','4Zhu4ff-PDw','52TkxHtbFCY','sMU89d4CqE0','naVrCQbRqKA','nUBz_kl3c_w','_DXCO1TlILI','WEefA1gAYcs','IlWyJG125uE','Wo4HwAQ4S-M'],
  "The Producer's Cut":['3dMBmyrEK3o','v5lPjL6gMDg'],
  'Story Behind The Artist':['MiLs7mynpGA','-jROvtDVyTQ'],
  'Studio Sessions & Vlogs':['rPWAitkIkzo','vp4mWgkAEf8','qQr-whBkVx8','VHNfNSZucbo','h6C2xIRcs04','1TB75bo0Fkk','GyYd4hrVkIM','84JIPSLBR1c','F37iMo65asY','56Ko9RSzilU','vkw2X7oOp4E','OusQgT7rEH4'],

@@ -3,7 +3,7 @@ title: "How Loe Shimmy’s Producer King Nathan Makes His Signature Beats (Studi
 date: "2025-09-01"
 url: "https://www.youtube.com/watch?v=Aj2t-LC1CRY"
 thumbnail: "/images/youtube/Aj2t-LC1CRY.jpg"
-series: "Loe Shimmy Studio Sessions"
+series: "Studio Sessions & Vlogs"
 duration: "2:26"
 excerpt: "Step inside the studio with Loe Shimmy’s main producer, King Nathan, as he cooks up a fire beat live from scratch. Known for crafting the sound behind Shimmy’s biggest records, King Nathan showcases his creative process, raw…"
 featured: false

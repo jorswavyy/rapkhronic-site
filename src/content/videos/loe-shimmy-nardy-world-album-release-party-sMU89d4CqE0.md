@@ -3,7 +3,7 @@ title: "LOE SHIMMY -NARDY WORLD ALBUM RELEASE PARTY"
 date: "2024-11-17"
 url: "https://www.youtube.com/watch?v=sMU89d4CqE0"
 thumbnail: "/images/youtube/sMU89d4CqE0.jpg"
-series: "Loe Shimmy Studio Sessions"
+series: "Studio Sessions & Vlogs"
 duration: "10:02"
 excerpt: "The night of Loe Shimmy’s album release party for Nardy World felt like stepping into a cinematic tribute. The club was filled with people dressed in all black, honoring Shimmy's close friend, Nardy, who had left an irreplaceable…"
 featured: false

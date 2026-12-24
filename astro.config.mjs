@@ -5,4 +5,7 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   site: 'https://rapkhronic.netlify.app',
   trailingSlash: 'ignore',
+  redirects: {
+    '/videos/series/loe-shimmy-studio-sessions': '/videos/series/studio-sessions-and-vlogs/',
+  },
 });

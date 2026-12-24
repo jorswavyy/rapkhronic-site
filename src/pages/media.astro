@@ -12,17 +12,17 @@ const lead = videos.find((v) => v.data.featured) ?? videos[0];
 const docs = videos.filter((v) => /documentar/i.test(v.data.title) || /documentar/i.test(v.data.series ?? ''));
 const general = videos.filter((v) => !v.data.series || !seriesList.some((s) => s.data.title === v.data.series));
 ---
-<Base title="Media" description="All RapKhronic video in one place: Studio Cookups, Beat Breakdowns, studio sessions, Loe Shimmy archive, documentaries and Shorts & Reels.">
+<Base title="Media" description="All RapKhronic video in one place: Studio Cookups, Beat Breakdowns, studio sessions, documentaries and Shorts & Reels.">
   <section class="page-head compact-head media-hub">
     <div class="wrap">
       <div class="crumbs"><a href="/">Home</a><span>/</span>Media</div>
       <h1 class="display">RapKhronic <em>Media</em></h1>
-      <p>Every video in one place: long-form series, studio sessions, the Loe Shimmy archive, documentaries and Shorts &amp; Reels.</p>
-      <div class="subnav media-tabs" id="mediaTabs" aria-label="Media filters">
-        <button type="button" class="pill active" data-filter="all">All</button>
-        {seriesList.map((s) => <button type="button" class="pill" data-filter={s.id}>{s.data.title}</button>)}
-        <button type="button" class="pill" data-filter="documentaries">Documentaries</button>
-        <button type="button" class="pill" data-filter="shorts">Shorts &amp; Reels</button>
+      <p>Every video in one place: long-form series, studio sessions, documentaries and Shorts &amp; Reels.</p>
+      <div class="subnav tabs media-tabs" id="mediaTabs" aria-label="Media filters">
+        <button type="button" class="tab active" data-filter="all">All</button>
+        {seriesList.map((s) => <button type="button" class="tab" data-filter={s.id}>{s.data.title}</button>)}
+        <button type="button" class="tab" data-filter="documentaries">Documentaries</button>
+        <button type="button" class="tab" data-filter="shorts">Shorts &amp; Reels</button>
       </div>
     </div>
   </section>

@@ -45,8 +45,8 @@ const lead = items.find((i) => i.groups.includes('cover')) ?? items[0];
       <div class="crumbs"><a href="/">Home</a><span>/</span>Stories</div>
       <h1 class="display">Stor<em>ies</em></h1>
       <p>Cover stories, interviews, reviews, features and concert photography, all in one place.</p>
-      <div class="subnav" id="storyTabs" role="tablist" aria-label="Story filters">
-        {tabs.map((t, i) => <button type="button" class:list={['pill', { active: i === 0 }]} data-filter={t.id} role="tab" aria-selected={i === 0 ? 'true' : 'false'}>{t.label}</button>)}
+      <div class="subnav tabs" id="storyTabs" role="tablist" aria-label="Story filters">
+        {tabs.map((t, i) => <button type="button" class:list={["tab", { active: i === 0 }]} data-filter={t.id} role="tab" aria-selected={i === 0 ? 'true' : 'false'}>{t.label}</button>)}
       </div>
     </div>
   </section>

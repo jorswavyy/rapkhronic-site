@@ -3,7 +3,7 @@ title: "Loe Shimmy, KingNathan & Lex Luger | A Cinematic Music Story"
 date: "2025-04-06"
 url: "https://www.youtube.com/watch?v=4Zhu4ff-PDw"
 thumbnail: "/images/youtube/4Zhu4ff-PDw.jpg"
-series: "Loe Shimmy Studio Sessions"
+series: "Studio Sessions & Vlogs"
 duration: "13:43"
 excerpt: "In this session, we captured a raw, unfiltered live studio experience with music creators Loe Shimmy, Lex Luger, and King Nathan. The atmosphere was electric—charged with creative energy and cinematic tension. Loe Shimmy played a…"
 featured: false

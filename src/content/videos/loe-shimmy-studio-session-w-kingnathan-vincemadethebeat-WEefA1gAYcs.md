@@ -3,7 +3,7 @@ title: "Loe Shimmy Studio Session w/ KingNathan & VinceMadeTheBeat (Cook Up Behi
 date: "2024-02-01"
 url: "https://www.youtube.com/watch?v=WEefA1gAYcs"
 thumbnail: "/images/youtube/WEefA1gAYcs.jpg"
-series: "Loe Shimmy Studio Sessions"
+series: "Studio Sessions & Vlogs"
 duration: "11:22"
 excerpt: "Locked in with Loe Shimmy, KingNathan, and VinceMadeTheBeat — this is where the music takes shape. Every sound you hear in this session starts raw and real, then grows into something bigger as the vibe takes over."
 featured: false
