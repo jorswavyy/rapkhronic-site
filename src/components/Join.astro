@@ -15,10 +15,12 @@ const handle = (url: string) => {
         <span class="kicker" style="color:#000">Newsletter</span>
         <h2 class="display">Stay Khronic.</h2>
         <p>The week in hip-hop — new drops, exclusive photo coverage, studio cookups and beat breakdowns — straight to your inbox. No spam.</p>
-        <!-- Netlify Forms picks this up automatically once deployed on Netlify (free tier). -->
-        <form name="newsletter" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="bot-field">
-          <input type="hidden" name="form-name" value="newsletter" />
-          <p hidden><label>Leave empty <input name="bot-field" /></label></p>
+        <!-- FormSubmit: new subscribers are emailed to Rapkhronics@gmail.com (works on any static host). -->
+        <form name="newsletter" method="POST" action="https://formsubmit.co/Rapkhronics@gmail.com">
+          <input type="hidden" name="_next" value="https://rapkhronic.com/thanks/" />
+          <input type="hidden" name="_subject" value="New RapKhronic Newsletter Subscriber" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
           <label class="sr-only" for="nl-email">Email</label>
           <input id="nl-email" type="email" name="email" placeholder="Your email address" required />
           <button class="btn" type="submit">Sign up</button>
