@@ -35,19 +35,20 @@ const shortThumb = (s: any) => s.data.thumbnail || (youtubeId(s.data.url) ? `htt
 <Base>
   <!-- Section 1: editorial hero grid -->
   <section class="cx-hero">
-    <div class="wrap cx-hero-grid">
+    <div class:list={["wrap cx-hero-grid", { "hero-two-col": stacked.length === 0 }]}>
       {lead && (
         <article class="cx-lead">
           <a class="frame r-16-10" href={`/articles/${lead.id}/`}>
             <img src={lead.data.image} alt="" />
           </a>
-          <div class="cx-kicker-row"><span class="kicker">{lead.data.category}</span><Sample show={lead.data.sample} /></div>
+          <div class="cx-kicker-row"><span class="kicker">{lead.data.featured ? 'Cover Story' : lead.data.category}</span><Sample show={lead.data.sample} /></div>
           <h1 class="cx-headline cx-headline-xl"><a href={`/articles/${lead.id}/`}>{lead.data.title}</a></h1>
           <p class="cx-deck">{lead.data.excerpt}</p>
           <div class="meta">By <b>{lead.data.author}</b> · {fmtDate(lead.data.date)}</div>
         </article>
       )}
 
+      {stacked.length > 0 && (
       <div class="cx-stack">
         {stacked.map((a) => (
           <article class="cx-card">
@@ -60,6 +61,7 @@ const shortThumb = (s: any) => s.data.thumbnail || (youtubeId(s.data.url) ? `htt
           </article>
         ))}
       </div>
+      )}
 
       <aside class="cx-trending">
         <div class="cx-rail-title"><span>Trending</span></div>
@@ -147,6 +149,7 @@ const shortThumb = (s: any) => s.data.thumbnail || (youtubeId(s.data.url) ? `htt
   </section>
 
   <!-- Section 3: stories & features + through the lens -->
+  {restEditorial.length > 0 && (
   <section class="section cx-stories">
     <div class="wrap">
       <div class="section-head">
@@ -167,6 +170,7 @@ const shortThumb = (s: any) => s.data.thumbnail || (youtubeId(s.data.url) ? `htt
       </div>
     </div>
   </section>
+  )}
 
   {galleries.length > 0 && (
     <section class="section cx-lens">
@@ -175,6 +179,18 @@ const shortThumb = (s: any) => s.data.thumbnail || (youtubeId(s.data.url) ? `htt
           <h2>Through <em>The Lens</em></h2>
           <a class="more" href="/stories/?filter=photos">All Photo Essays →</a>
         </div>
+        {galleries.length === 1 ? (
+        <a class="cx-lens-feature" href={`/photography/${galleries[0].id}/`}>
+          <div class="frame cx-lens-feature-frame"><img src={galleries[0].data.cover} alt="" loading="lazy" /></div>
+          <div class="cx-lens-feature-body">
+            <span class="kicker">Photo Essay · {galleries[0].data.category}</span>
+            <h3 class="display">{galleries[0].data.title}</h3>
+            {galleries[0].data.excerpt && <p>{galleries[0].data.excerpt}</p>}
+            <span class="meta">{[galleries[0].data.venue, galleries[0].data.city, fmtDate(galleries[0].data.date)].filter(Boolean).join(' · ')}</span>
+            <span class="cx-lens-cta">View the gallery →</span>
+          </div>
+        </a>
+        ) : (
         <div class="cx-lens-grid">
           {galleries.slice(0, 5).map((g, i) => (
             <a class:list={['cx-lens-item', { lead: i === 0 }]} href={`/photography/${g.id}/`}>
@@ -187,6 +203,7 @@ const shortThumb = (s: any) => s.data.thumbnail || (youtubeId(s.data.url) ? `htt
             </a>
           ))}
         </div>
+        )}
       </div>
     </section>
   )}

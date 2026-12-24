@@ -6,6 +6,9 @@ import { slugify, getSeries, getSorted } from '../lib/utils';
 const magazine = (await getSorted('articles')).filter((a) => a.data.category !== 'News');
 const hasInterviews = magazine.some((a) => a.data.category === 'Interviews');
 const hasReviews = magazine.some((a) => a.data.category === 'Reviews');
+// Features = magazine stories beyond the Cover Story that aren't Interviews or Reviews.
+const cover = magazine.find((a) => a.data.featured) ?? magazine.find((a) => /cover story/i.test(a.data.title));
+const hasFeatures = magazine.some((a) => a !== cover && a.data.category !== 'Interviews' && a.data.category !== 'Reviews');
 const seriesList = await getSeries();
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
@@ -27,7 +30,7 @@ const socials = Object.entries(settings.socials).filter(([, v]) => v);
           <li><a href="/news/">Just In News</a></li>
           <li><a href="/stories/">Stories</a></li>
           <li><a href="/stories/?filter=cover">Cover Story</a></li>
-          <li><a href="/stories/?filter=features">Features</a></li>
+          {hasFeatures && <li><a href="/stories/?filter=features">Features</a></li>}
           {hasInterviews && <li><a href="/stories/?filter=interviews">Interviews</a></li>}
           {hasReviews && <li><a href="/stories/?filter=reviews">Reviews</a></li>}
           <li><a href="/stories/?filter=photos">Photo Essays</a></li>
