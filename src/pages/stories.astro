@@ -1,98 +1,199 @@
 ---
 import Base from '../layouts/Base.astro';
+import SectionHead from '../components/SectionHead.astro';
 import Sample from '../components/Sample.astro';
 import { getSorted, fmtDate } from '../lib/utils';
 
-const articles = await getSorted('articles');
+// The Stories desk is strictly magazine content. Daily music news lives on /news/ and the homepage Trending column.
+const allArticles = await getSorted('articles');
+const articles = allArticles.filter((a) => a.data.category !== 'News');
 const galleries = await getSorted('photography');
 
-type Item = {
-  href: string; img: string; title: string; excerpt?: string; date: Date; label: string;
-  groups: string[]; sample: boolean; meta: string; photos?: number;
-};
+// Flagship Cover Story: the featured magazine article (fallback: a story titled "Cover Story").
+const cover = articles.find((a) => a.data.featured) ?? articles.find((a) => /cover story/i.test(a.data.title));
+const rest = articles.filter((a) => a !== cover);
+const interviews = rest.filter((a) => a.data.category === 'Interviews');
+const reviews = rest.filter((a) => a.data.category === 'Reviews');
+const features = rest.filter((a) => a.data.category !== 'Interviews' && a.data.category !== 'Reviews');
 
-const items: Item[] = [
-  ...articles.map((a) => {
-    const groups = ['all'];
-    if (a.data.featured || a.data.category === 'Features' || /cover story/i.test(a.data.title)) groups.push('cover');
-    if (a.data.category === 'Interviews') groups.push('interviews');
-    if (a.data.category === 'Reviews') groups.push('reviews');
-    return {
-      href: `/articles/${a.id}/`, img: a.data.image, title: a.data.title, excerpt: a.data.excerpt,
-      date: a.data.date, label: a.data.featured ? 'Cover Story' : a.data.category, groups,
-      sample: a.data.sample, meta: `By ${a.data.author} · ${fmtDate(a.data.date)}`,
-    };
-  }),
-  ...galleries.map((g) => ({
-    href: `/photography/${g.id}/`, img: g.data.cover, title: g.data.title, excerpt: g.data.excerpt,
-    date: g.data.date, label: 'Photo Essay', groups: ['all', 'photos'], sample: g.data.sample,
-    meta: [g.data.venue, g.data.city, fmtDate(g.data.date)].filter(Boolean).join(' · '), photos: g.data.photos.length,
-  })),
-].sort((a, b) => b.date.valueOf() - a.date.valueOf());
+// Balanced grids: no lonely orphan cards.
+const featureCols = features.length % 2 === 0 ? 'g-2' : features.length % 3 === 0 ? 'g-3' : 'g-2';
+const photoCols = galleries.length === 2 || galleries.length === 4 ? 'g-2' : 'g-3';
 
 const tabs = [
   { id: 'all', label: 'All' },
-  { id: 'cover', label: 'Cover Stories' },
-  { id: 'interviews', label: 'Interviews' },
-  { id: 'reviews', label: 'Reviews' },
-  { id: 'photos', label: 'Photo Essays' },
-].filter((t) => t.id !== 'photos' || galleries.length > 0);
-const featuredHrefs = new Set(articles.filter((a) => a.data.featured).map((a) => `/articles/${a.id}/`));
-const lead = items.find((i) => featuredHrefs.has(i.href)) ?? items.find((i) => i.groups.includes('cover')) ?? items[0];
+  ...(cover ? [{ id: 'cover', label: 'Cover Story' }] : []),
+  ...(features.length ? [{ id: 'features', label: 'Features' }] : []),
+  ...(interviews.length ? [{ id: 'interviews', label: 'Interviews' }] : []),
+  ...(reviews.length ? [{ id: 'reviews', label: 'Reviews' }] : []),
+  ...(galleries.length ? [{ id: 'photos', label: 'Photo Essays' }] : []),
+];
 ---
-<Base title="Stories" description="Cover stories, interviews, reviews, features and photo essays from RapKhronic.">
+<Base title="Stories" description="The RapKhronic magazine desk: cover stories, features, artist profiles and photo essays.">
   <section class="page-head compact-head stories-hub">
     <div class="wrap">
       <div class="crumbs"><a href="/">Home</a><span>/</span>Stories</div>
       <h1 class="display">Stor<em>ies</em></h1>
-      <p>Cover stories, interviews, reviews, features and concert photography, all in one place.</p>
-      <div class="subnav tabs" id="storyTabs" role="tablist" aria-label="Story filters">
+      <p>The RapKhronic magazine desk: cover stories, features, artist profiles and photo essays.</p>
+      <div class="subnav tabs" id="storyTabs" role="tablist" aria-label="Story sections">
         {tabs.map((t, i) => <button type="button" class:list={["tab", { active: i === 0 }]} data-filter={t.id} role="tab" aria-selected={i === 0 ? 'true' : 'false'}>{t.label}</button>)}
       </div>
     </div>
   </section>
 
-  <section class="section stories-hub">
-    <div class="wrap">
-      {lead && (
-        <a class="story-lead" href={lead.href} data-lead>
-          <div class="frame r-16-9">
-            <img src={lead.img} alt="" />
-            <div class="badges"><span class="tag">{lead.label}</span><Sample show={lead.sample} /></div>
-          </div>
-          <div class="story-lead-body">
-            <span class="kicker">{lead.label}</span>
-            <h2 class="display">{lead.title}</h2>
-            {lead.excerpt && <p>{lead.excerpt}</p>}
-            <div class="meta">{lead.meta}</div>
-          </div>
-        </a>
-      )}
-
-      <div class="story-grid" id="storyGrid">
-        {items.filter((i) => i !== lead).map((i) => (
-          <a class="card story-card" href={i.href} data-groups={i.groups.join(' ')}>
+  <div class="stories-catalog" id="storiesCatalog">
+    {cover && (
+      <section class="section stories-hub stories-band stories-cover" data-block="cover" id="cover">
+        <div class="wrap">
+          <SectionHead title="Cover" accent="Story" />
+          <a class="story-lead cover-lead" href={`/articles/${cover.id}/`} data-lead>
             <div class="frame r-4-3">
-              <img src={i.img} alt="" loading="lazy" />
-              <div class="badges"><span class="tag">{i.label}</span><Sample show={i.sample} /></div>
-              {i.photos !== undefined && <span class="duration">{i.photos} photos</span>}
+              <img src={cover.data.image} alt="" />
+              <div class="badges"><span class="tag">Cover Story</span><Sample show={cover.data.sample} /></div>
             </div>
-            <h3>{i.title}</h3>
-            {i.excerpt && <p>{i.excerpt}</p>}
-            <div class="meta">{i.meta}</div>
+            <div class="story-lead-body">
+              <span class="kicker">Cover Story</span>
+              <h2 class="display">{cover.data.title}</h2>
+              {cover.data.excerpt && <p>{cover.data.excerpt}</p>}
+              <div class="meta">By {cover.data.author} · {fmtDate(cover.data.date)}</div>
+            </div>
           </a>
-        ))}
-      </div>
-      <p class="empty" id="storyEmpty" hidden>Nothing here yet. Check back soon.</p>
-    </div>
-  </section>
+        </div>
+      </section>
+    )}
+
+    {features.length > 0 && (
+      <section class="section stories-hub stories-band" data-block="features" id="features">
+        <div class="wrap">
+          <SectionHead title="Features" accent="& Profiles" />
+          <div class={`grid ${featureCols} feature-grid`}>
+            {features.map((a) => (
+              <a class="card feature-card" href={`/articles/${a.id}/`}>
+                <div class="frame r-16-9">
+                  <img src={a.data.image} alt="" loading="lazy" />
+                  <div class="badges"><span class="tag">Feature</span><Sample show={a.data.sample} /></div>
+                </div>
+                <h3>{a.data.title}</h3>
+                {a.data.excerpt && <p>{a.data.excerpt}</p>}
+                <div class="meta">By {a.data.author} · {fmtDate(a.data.date)}</div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    {interviews.length > 0 && (
+      <section class="section stories-hub stories-band" data-block="interviews" id="interviews">
+        <div class="wrap">
+          <SectionHead title="Interviews" />
+          <div class="grid g-3">
+            {interviews.map((a) => (
+              <a class="card" href={`/articles/${a.id}/`}>
+                <div class="frame r-16-9">
+                  <img src={a.data.image} alt="" loading="lazy" />
+                  <div class="badges"><span class="tag">Interview</span><Sample show={a.data.sample} /></div>
+                </div>
+                <h3>{a.data.title}</h3>
+                {a.data.excerpt && <p>{a.data.excerpt}</p>}
+                <div class="meta">By {a.data.author} · {fmtDate(a.data.date)}</div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    {reviews.length > 0 && (
+      <section class="section stories-hub stories-band" data-block="reviews" id="reviews">
+        <div class="wrap">
+          <SectionHead title="Reviews" />
+          <div class="grid g-3">
+            {reviews.map((a) => (
+              <a class="card" href={`/articles/${a.id}/`}>
+                <div class="frame r-16-9">
+                  <img src={a.data.image} alt="" loading="lazy" />
+                  <div class="badges"><span class="tag">Review</span><Sample show={a.data.sample} /></div>
+                </div>
+                <h3>{a.data.title}</h3>
+                {a.data.excerpt && <p>{a.data.excerpt}</p>}
+                <div class="meta">By {a.data.author} · {fmtDate(a.data.date)}</div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    {galleries.length > 0 && (
+      <section class="section stories-hub stories-band stories-photos" data-block="photos" id="photos">
+        <div class="wrap">
+          <SectionHead title="Photo" accent="Essays" href="/photography/" more="All photography" />
+          {galleries.length === 1 ? (
+            <a class="story-lead photo-essay-lead" href={`/photography/${galleries[0].id}/`}>
+              <div class="frame photo-essay-frame">
+                <img src={galleries[0].data.cover} alt="" loading="lazy" />
+                <div class="badges"><span class="tag">Photo Essay</span><Sample show={galleries[0].data.sample} /></div>
+              </div>
+              <div class="story-lead-body">
+                <span class="kicker">Through The Lens</span>
+                <h2 class="display">{galleries[0].data.title}</h2>
+                {galleries[0].data.excerpt && <p>{galleries[0].data.excerpt}</p>}
+                <div class="meta">{[galleries[0].data.venue, galleries[0].data.city, fmtDate(galleries[0].data.date)].filter(Boolean).join(' · ')}</div>
+                <span class="essay-cta">View the gallery →</span>
+              </div>
+            </a>
+          ) : (
+            <div class={`grid ${photoCols}`}>
+              {galleries.map((g) => (
+                <a class="card photo-essay-card" href={`/photography/${g.id}/`}>
+                  <div class="frame r-4-3">
+                    <img src={g.data.cover} alt="" loading="lazy" />
+                    <div class="badges"><span class="tag">Photo Essay</span><Sample show={g.data.sample} /></div>
+                  </div>
+                  <h3>{g.data.title}</h3>
+                  <div class="meta">{[g.data.venue, g.data.city].filter(Boolean).join(' · ')} · {fmtDate(g.data.date)}</div>
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+    )}
+  </div>
 </Base>
+
+<style>
+  .stories-band { padding-top: 36px; padding-bottom: 36px; }
+  .stories-cover { padding-top: 32px; }
+  .stories-band + .stories-band { padding-top: 20px; }
+
+  /* Cover Story lead: keep the wide magazine frame, never crop the subject's head */
+  .cover-lead { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+  .cover-lead .frame { max-height: none; aspect-ratio: 4 / 3; }
+  .cover-lead .frame img { object-position: center 12%; }
+  :global(.stories-hub) .cover-lead .frame { max-height: none; }
+
+  .feature-grid .feature-card h3 { font-size: clamp(19px, 1.6vw, 24px); line-height: 1.25; }
+  .feature-grid .feature-card p { font-size: 15px; }
+
+  /* Single photo essay: portrait concert frame shown in full, text beside it */
+  .photo-essay-lead { grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+  .stories-photos .photo-essay-lead .photo-essay-frame { aspect-ratio: 901 / 1600; max-width: 440px; width: 100%; max-height: none; }
+  .stories-cover .cover-lead .frame { max-height: none; }
+  .photo-essay-lead .story-lead-body h2 { font-size: clamp(36px, 4.2vw, 60px); }
+  .essay-cta { display: inline-block; margin-top: 22px; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; border-bottom: 2px solid var(--red); padding-bottom: 3px; }
+  .photo-essay-lead:hover .essay-cta { color: var(--red); }
+
+  @media (max-width: 900px) {
+    .photo-essay-lead { grid-template-columns: 1fr; }
+    .photo-essay-frame { max-width: 420px; }
+  }
+</style>
 
 <script>
   const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('#storyTabs [data-filter]'));
-  const cards = Array.from(document.querySelectorAll<HTMLElement>('#storyGrid [data-groups]'));
-  const lead = document.querySelector<HTMLElement>('[data-lead]');
-  const empty = document.getElementById('storyEmpty');
+  const blocks = Array.from(document.querySelectorAll<HTMLElement>('#storiesCatalog [data-block]'));
   const valid = tabs.map((t) => t.dataset.filter);
 
   function apply(filter: string, push: boolean) {
@@ -102,20 +203,16 @@ const lead = items.find((i) => featuredHrefs.has(i.href)) ?? items.find((i) => i
       t.classList.toggle('active', on);
       t.setAttribute('aria-selected', on ? 'true' : 'false');
     });
-    let shown = 0;
-    cards.forEach((c) => {
-      const on = (c.dataset.groups || '').split(' ').includes(filter);
-      c.hidden = !on;
-      if (on) shown++;
-    });
-    if (lead) lead.hidden = filter !== 'all';
-    if (empty) empty.hidden = shown > 0 || (filter === 'all' && !!lead);
+    blocks.forEach((b) => { b.hidden = !(filter === 'all' || b.dataset.block === filter); });
     if (push) {
       const url = new URL(location.href);
       if (filter === 'all') url.searchParams.delete('filter'); else url.searchParams.set('filter', filter);
       history.replaceState(null, '', url);
     }
   }
-  tabs.forEach((t) => t.addEventListener('click', () => apply(t.dataset.filter || 'all', true)));
+  tabs.forEach((t) => t.addEventListener('click', () => {
+    apply(t.dataset.filter || 'all', true);
+    document.getElementById('storyTabs')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }));
   apply(new URL(location.href).searchParams.get('filter') || 'all', false);
 </script>

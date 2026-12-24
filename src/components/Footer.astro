@@ -1,7 +1,11 @@
 ---
 import settings from '../data/settings.json';
 import { socialLabels } from '../data/nav';
-import { slugify, getSeries } from '../lib/utils';
+import { slugify, getSeries, getSorted } from '../lib/utils';
+// Interviews / Reviews appear in the footer only once a magazine story in that lane is published (same rule as the Stories tabs).
+const magazine = (await getSorted('articles')).filter((a) => a.data.category !== 'News');
+const hasInterviews = magazine.some((a) => a.data.category === 'Interviews');
+const hasReviews = magazine.some((a) => a.data.category === 'Reviews');
 const seriesList = await getSeries();
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
@@ -22,9 +26,10 @@ const socials = Object.entries(settings.socials).filter(([, v]) => v);
         <ul>
           <li><a href="/news/">Just In News</a></li>
           <li><a href="/stories/">Stories</a></li>
-          <li><a href="/stories/?filter=cover">Cover Stories</a></li>
-          <li><a href="/stories/?filter=interviews">Interviews</a></li>
-          <li><a href="/stories/?filter=reviews">Reviews</a></li>
+          <li><a href="/stories/?filter=cover">Cover Story</a></li>
+          <li><a href="/stories/?filter=features">Features</a></li>
+          {hasInterviews && <li><a href="/stories/?filter=interviews">Interviews</a></li>}
+          {hasReviews && <li><a href="/stories/?filter=reviews">Reviews</a></li>}
           <li><a href="/stories/?filter=photos">Photo Essays</a></li>
         </ul>
       </div>
