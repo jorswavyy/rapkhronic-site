@@ -3,6 +3,7 @@ title: "KAMBLE2X FT FAALIN -NIGHTMARES"
 date: "2025-08-01"
 url: "https://www.youtube.com/watch?v=d15eGdDEz7Q"
 thumbnail: "/images/youtube/d15eGdDEz7Q.jpg"
+series: "Behind The Scenes & Music Videos"
 duration: "7:16"
 excerpt: "On this powerful track featuring Kamble2x and Faalin, both artists lay their hearts bare, pouring raw emotion and unfiltered truth into every bar. They delve into personal struggles, unresolved trauma, and the weight of life’s…"
 featured: false

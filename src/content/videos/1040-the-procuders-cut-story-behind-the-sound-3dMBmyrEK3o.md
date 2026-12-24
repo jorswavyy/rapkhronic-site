@@ -3,7 +3,7 @@ title: "1040 THE PROCUDERS CUT STORY BEHIND THE SOUND"
 date: "2025-11-02"
 url: "https://www.youtube.com/watch?v=3dMBmyrEK3o"
 thumbnail: "/images/youtube/3dMBmyrEK3o.jpg"
-series: "The Producer's Cut"
+series: "Docu-Series"
 duration: "17:49"
 excerpt: "1040 is a visionary music producer hailing from Palm Beach, Florida—a place where raw ambition meets untold stories. His journey into music began long before the world knew his name. In his early years, he could be found moving…"
 featured: false

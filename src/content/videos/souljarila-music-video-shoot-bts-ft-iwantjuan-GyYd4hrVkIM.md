@@ -3,7 +3,7 @@ title: "SOULJARILA MUSIC VIDEO SHOOT BTS FT IWANTJUAN"
 date: "2025-02-21"
 url: "https://www.youtube.com/watch?v=GyYd4hrVkIM"
 thumbnail: "/images/youtube/GyYd4hrVkIM.jpg"
-series: "Studio Sessions & Vlogs"
+series: "Behind The Scenes & Music Videos"
 duration: "4:57"
 excerpt: "Behind the Scenes: SouljaRilla x IWantJuan – Exclusive Content Making! 🔥"
 featured: false

@@ -3,7 +3,7 @@ title: "If you make beats, watch this"
 date: "2026-01-28"
 url: "https://www.youtube.com/watch?v=Ejda-FiJ7Sw"
 thumbnail: "/images/youtube/Ejda-FiJ7Sw.jpg"
-series: "Beat Breakdowns"
+series: "Studio Vlogs"
 duration: "6:10"
 excerpt: "Making beats from scratch and experimenting with sound selection, drum patterns, and melody to see what really works. This is part of music production process — from beat making to arrangement — using techniques as a producer. If…"
 featured: false

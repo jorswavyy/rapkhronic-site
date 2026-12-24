@@ -3,7 +3,7 @@ title: "Foolimadeit, Stevo & More — Inside the Studio"
 date: "2026-10-08"
 url: "https://www.youtube.com/watch?v=rPWAitkIkzo"
 thumbnail: "/images/youtube/rPWAitkIkzo.jpg"
-series: "Studio Sessions & Vlogs"
+series: "Studio Vlogs"
 duration: "6:43"
 excerpt: "Foolimadeit, Stevo & More — Inside the Studio 🎹"
 featured: false

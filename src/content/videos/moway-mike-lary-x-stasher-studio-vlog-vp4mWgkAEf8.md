@@ -3,7 +3,7 @@ title: "MOWAY, MIKE LARY X STASHER STUDIO VLOG"
 date: "2026-04-08"
 url: "https://www.youtube.com/watch?v=vp4mWgkAEf8"
 thumbnail: "/images/youtube/vp4mWgkAEf8.jpg"
-series: "Studio Sessions & Vlogs"
+series: "Studio Vlogs"
 duration: "5:16"
 excerpt: "Step inside the studio with Mike Lary, Moway, and Stasher as they lock into a session driven purely by raw creativity and authentic energy. The vibe was effortless—nothing forced—just real artistry, sharp punchlines, and flows…"
 featured: false

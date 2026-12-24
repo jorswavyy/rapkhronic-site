@@ -3,7 +3,7 @@ title: "LOE SHIMMY AND M HUNCHO \"BURBERRY\" STUDIO SESSION [BTS]"
 date: "2025-09-11"
 url: "https://www.youtube.com/watch?v=2h_p-eJXU04"
 thumbnail: "/images/youtube/2h_p-eJXU04.jpg"
-series: "Studio Sessions & Vlogs"
+series: "Studio Vlogs"
 duration: "10:59"
 excerpt: "Go behind the scenes of “Burberry” by Huncho ft Loe Shimmy, as Shimmy previews unreleased songs from his now-iconic project Rockstar Junkie."
 featured: false

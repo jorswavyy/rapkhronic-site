@@ -3,6 +3,7 @@ title: "Inside Foolio’s Mind: Where Music Becomes Color"
 date: "2026-05-11"
 url: "https://www.youtube.com/watch?v=dbnGKkOrCO4"
 thumbnail: "/images/youtube/dbnGKkOrCO4.jpg"
+series: "Studio Vlogs"
 duration: "6:16"
 excerpt: "Foolio’s relationship with music transcends the ordinary. To him, every track is more than artist and beat — it’s a spectrum of sound that turns into color. With a trained ear, he can pick apart snares, hi-hats, and percussions…"
 featured: false

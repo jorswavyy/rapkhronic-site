@@ -3,7 +3,7 @@ title: "SOULJARILLA STORY BEHIND THE ARTIST\" TRAILER"
 date: "2026-01-23"
 url: "https://www.youtube.com/watch?v=-jROvtDVyTQ"
 thumbnail: "/images/youtube/-jROvtDVyTQ.jpg"
-series: "Story Behind The Artist"
+series: "Docu-Series"
 duration: "2:51"
 excerpt: "Souljarilla is a hip-hop artist from Miramar, Florida — County Line 215, shaped by an environment where survival often required adaptation. he was a naturally talented athlete, but growing up in some of the toughest parts of the…"
 featured: false

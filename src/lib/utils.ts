@@ -50,7 +50,7 @@ export async function getSeries() {
 /**
  * Curated front-page "Latest Episodes" showcase (also leads the Media page).
  * A deliberate mix across RapKhronic's lanes: Beat Breakdowns (VinceMadeTheBeat,
- * PepperJack Zoe, 808Marv), Story Behind The Artist, and Studio Sessions & Vlogs.
+ * PepperJack Zoe, 808Marv), Docu-Series (SouljaRilla), and Behind The Scenes (NoCap & Loe Shimmy BTS).
  * The first slug is the big spotlight.
  */
 export const curatedEpisodeIds = [

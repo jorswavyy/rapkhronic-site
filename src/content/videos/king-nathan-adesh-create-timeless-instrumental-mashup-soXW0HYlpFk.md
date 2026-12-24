@@ -3,7 +3,7 @@ title: "King Nathan & Adesh Create Timeless Instrumental Mashup | Guitar & Beats
 date: "2025-11-17"
 url: "https://www.youtube.com/watch?v=soXW0HYlpFk"
 thumbnail: "/images/youtube/soXW0HYlpFk.jpg"
-series: "Studio Cookups"
+series: "Studio Vlogs"
 duration: "6:17"
 excerpt: ""
 featured: false

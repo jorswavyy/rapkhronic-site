@@ -3,7 +3,7 @@ title: "SOULJARILLA STUDIO FREESTYLE (FT KINGNATHAN)"
 date: "2025-02-25"
 url: "https://www.youtube.com/watch?v=1TB75bo0Fkk"
 thumbnail: "/images/youtube/1TB75bo0Fkk.jpg"
-series: "Studio Sessions & Vlogs"
+series: "Studio Vlogs"
 duration: "6:32"
 excerpt: "Join King Nathan and SoulJarilla in an exclusive studio session where the magic unfolds! 🎶🔥 King Nathan plays a selection of his previously crafted beats, setting the stage for SoulJarilla to vibe and spit raw bars straight from…"
 featured: false

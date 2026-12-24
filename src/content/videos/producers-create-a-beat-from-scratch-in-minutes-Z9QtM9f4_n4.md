@@ -3,7 +3,7 @@ title: "Producers Create a Beat From Scratch in Minutes | Saimakesbeats x KingNa
 date: "2025-12-23"
 url: "https://www.youtube.com/watch?v=Z9QtM9f4_n4"
 thumbnail: "/images/youtube/Z9QtM9f4_n4.jpg"
-series: "Studio Cookups"
+series: "Studio Vlogs"
 duration: "8:52"
 excerpt: "On this episode, Saimakesbeats, KingNathan, and Kkindsey cook up a beat from nothing—almost effortlessly. Kkindsey lays the foundation, setting the initial mesh, while the other two artists step in and add their own unique…"
 featured: false

@@ -3,7 +3,7 @@ title: "THIS BEAT WILL UPSET MANY- UNEXPECTED TURNOUT"
 date: "2026-10-26"
 url: "https://www.youtube.com/watch?v=jsp43vwfIw8"
 thumbnail: "/images/youtube/jsp43vwfIw8.jpg"
-series: "Studio Cookups"
+series: "Studio Vlogs"
 duration: "8:48"
 excerpt: "KingNathan, Exavis & Regi — Studio Cockup Vlog 🎥🎶"
 featured: false

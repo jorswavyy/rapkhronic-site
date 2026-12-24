@@ -7,12 +7,12 @@ const items = await getSorted('videos');
 const seriesList = await getSeries();
 const lead = items.find((v) => v.data.featured) ?? items[0];
 ---
-<Base title="Videos" description="Studio Cookups, Beat Breakdowns, interviews and more from RapKhronic TV.">
+<Base title="Videos" description="Beat Breakdowns, Studio Vlogs, Docu-Series, Behind The Scenes & Music Videos and more from RapKhronic TV.">
   <section class="page-head">
     <div class="wrap">
       <div class="crumbs"><a href="/">Home</a><span>/</span>Videos</div>
       <h1 class="display">RapKhronic <em>TV</em></h1>
-      <p>Studio cookups, beat breakdowns, studio sessions and the stories behind the music, straight from the RapKhronic YouTube channel.</p>
+      <p>Beat breakdowns, studio vlogs, docu-series and behind-the-scenes footage, straight from the RapKhronic YouTube channel.</p>
       <div class="subnav">
         <a class="pill active" href="/videos/">All</a>
         {seriesList.map((s) => <a class="pill" href={`/videos/series/${s.id}/`}>{s.data.title}</a>)}

@@ -3,7 +3,7 @@ title: "FOOLIOMADEIT THE PRODUCERS CUT- STORY BEHIND THE SOUND"
 date: "2025-08-18"
 url: "https://www.youtube.com/watch?v=v5lPjL6gMDg"
 thumbnail: "/images/youtube/v5lPjL6gMDg.jpg"
-series: "The Producer's Cut"
+series: "Docu-Series"
 duration: "9:51"
 excerpt: "Foolio is a rising music producer making waves in the hip-hop scene, having already collaborated with some of the most promising new artists while sharpening his craft behind the boards. With a relentless focus on growth, he’s…"
 featured: false

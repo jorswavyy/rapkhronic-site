@@ -3,7 +3,7 @@ title: "Niiks, KingNathan & KKindsey: Behind the Scenes of Upcoming Hit!"
 date: "2024-12-21"
 url: "https://www.youtube.com/watch?v=84JIPSLBR1c"
 thumbnail: "/images/youtube/84JIPSLBR1c.jpg"
-series: "Studio Sessions & Vlogs"
+series: "Studio Vlogs"
 duration: "13:12"
 excerpt: "It sounds like Niiks, KingNathan, and KKindsey are deeply invested in perfecting their upcoming track, reflecting their dedication to creating something exceptional. Collaborative studio discussions like these are where…"
 featured: false

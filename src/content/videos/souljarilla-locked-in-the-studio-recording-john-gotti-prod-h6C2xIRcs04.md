@@ -3,7 +3,7 @@ title: "SouljaRilla – Locked In the Studio | Recording “John Gotti” (Prod.
 date: "2025-05-08"
 url: "https://www.youtube.com/watch?v=h6C2xIRcs04"
 thumbnail: "/images/youtube/h6C2xIRcs04.jpg"
-series: "Studio Sessions & Vlogs"
+series: "Studio Vlogs"
 duration: "11:09"
 excerpt: "Step inside the creative world of SouljaRilla as he taps into his raw essence and lays down an effortless performance for his latest track, \"John Gotti.\" With the title setting the tone as the opening line of the verse,…"
 featured: false

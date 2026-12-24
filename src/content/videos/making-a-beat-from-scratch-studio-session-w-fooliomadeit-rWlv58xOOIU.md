@@ -3,7 +3,7 @@ title: "Making a Beat from Scratch | Studio Session w/ FoolioMadeIt, KingNathan 
 date: "2025-02-15"
 url: "https://www.youtube.com/watch?v=rWlv58xOOIU"
 thumbnail: "/images/youtube/rWlv58xOOIU.jpg"
-series: "Studio Cookups"
+series: "Studio Vlogs"
 duration: "16:18"
 excerpt: "FoolioMadeIt, KingNathan, and VinceMadeTheBeat – Florida’s Top Producers Unite"
 featured: false

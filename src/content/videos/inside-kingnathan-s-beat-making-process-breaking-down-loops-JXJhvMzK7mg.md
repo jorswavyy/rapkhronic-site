@@ -3,7 +3,7 @@ title: "Inside KingNathan’s Beat-Making Process: Breaking Down Loops and Craft
 date: "2025-09-17"
 url: "https://www.youtube.com/watch?v=JXJhvMzK7mg"
 thumbnail: "/images/youtube/JXJhvMzK7mg.jpg"
-series: "Beat Breakdowns"
+series: "Studio Vlogs"
 duration: "5:40"
 excerpt: "Step into the studio with KingNathan as he pulls back the curtain on his beat-making process. From breaking down what a loop really is to showing how those pieces come together to shape a full track, he explains it in a way that…"
 featured: false

@@ -3,7 +3,7 @@ title: "IS THIS THE BEAT THAT’S KILLING HIP-HOP?"
 date: "2026-10-14"
 url: "https://www.youtube.com/watch?v=lM39OL2ZqGs"
 thumbnail: "/images/youtube/lM39OL2ZqGs.jpg"
-series: "Beat Breakdowns"
+series: "Studio Vlogs"
 duration: "5:59"
 excerpt: "What does it really take to create the sound that defines today’s music? KingNathan and Exavis take us inside their collaborative production process, breaking down the creative decisions, sonic elements, and artistic instincts…"
 featured: false

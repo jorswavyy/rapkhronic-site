@@ -3,7 +3,7 @@ title: "King Nathan x Xzavire Studio Session | Raw Vibes, Real Creativity, Authe
 date: "2025-11-11"
 url: "https://www.youtube.com/watch?v=VHNfNSZucbo"
 thumbnail: "/images/youtube/VHNfNSZucbo.jpg"
-series: "Studio Sessions & Vlogs"
+series: "Studio Vlogs"
 duration: "18:11"
 excerpt: "Step into the creative lab. 🎛️ Come witness King Nathan and Xzavire cook up in real time — pure studio vibes, pure inspiration, pure artistry. This is where creativity takes form, where thoughts turn to sound, and sound becomes…"
 featured: false

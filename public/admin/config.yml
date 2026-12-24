@@ -135,7 +135,7 @@ collections:
   - name: series
     label: "📺 Series"
     label_singular: Series
-    description: "Your shows (Studio Cookups, Beat Breakdowns, archive collections...). Each gets its own page."
+    description: "Your shows (Beat Breakdowns, Studio Vlogs, Docu-Series, Behind The Scenes & Music Videos). Each gets its own page."
     folder: src/content/series
     create: true
     slug: "{{slug}}"
