@@ -7,7 +7,7 @@ excerpt: "From the RapKhronic archive: in The Producer's Cut, rising producer Fo
 image: "/images/features/fooliomadeit-producers-cut.jpg"
 imageCaption: "FoolioMadeIt in the studio. Still from RapKhronic's The Producer's Cut."
 tags: ["features", "archive", "the producer's cut", "fooliomadeit", "producers"]
-featured: true
+featured: false
 sample: false
 draft: false
 ---
