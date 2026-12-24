@@ -36,8 +36,9 @@ const tabs = [
   { id: 'interviews', label: 'Interviews' },
   { id: 'reviews', label: 'Reviews' },
   { id: 'photos', label: 'Photo Essays' },
-];
-const lead = items.find((i) => i.groups.includes('cover')) ?? items[0];
+].filter((t) => t.id !== 'photos' || galleries.length > 0);
+const featuredHrefs = new Set(articles.filter((a) => a.data.featured).map((a) => `/articles/${a.id}/`));
+const lead = items.find((i) => featuredHrefs.has(i.href)) ?? items.find((i) => i.groups.includes('cover')) ?? items[0];
 ---
 <Base title="Stories" description="Cover stories, interviews, reviews, features and photo essays from RapKhronic.">
   <section class="page-head compact-head stories-hub">

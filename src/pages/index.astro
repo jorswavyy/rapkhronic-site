@@ -166,26 +166,28 @@ const shortThumb = (s: any) => s.data.thumbnail || (youtubeId(s.data.url) ? `htt
     </div>
   </section>
 
-  <section class="section cx-lens">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Through <em>The Lens</em></h2>
-        <a class="more" href="/stories/?filter=photos">All Photo Essays →</a>
+  {galleries.length > 0 && (
+    <section class="section cx-lens">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Through <em>The Lens</em></h2>
+          <a class="more" href="/stories/?filter=photos">All Photo Essays →</a>
+        </div>
+        <div class="cx-lens-grid">
+          {galleries.slice(0, 5).map((g, i) => (
+            <a class:list={['cx-lens-item', { lead: i === 0 }]} href={`/photography/${g.id}/`}>
+              <div class="frame"><img src={g.data.cover} alt="" loading="lazy" /></div>
+              <div class="cx-lens-cap">
+                <span class="kicker">{g.data.category}</span>
+                <h3>{g.data.title}</h3>
+                <span class="meta">{[g.data.city, fmtDate(g.data.date)].filter(Boolean).join(' · ')}</span>
+              </div>
+            </a>
+          ))}
+        </div>
       </div>
-      <div class="cx-lens-grid">
-        {galleries.slice(0, 5).map((g, i) => (
-          <a class:list={['cx-lens-item', { lead: i === 0 }]} href={`/photography/${g.id}/`}>
-            <div class="frame"><img src={g.data.cover} alt="" loading="lazy" /></div>
-            <div class="cx-lens-cap">
-              <span class="kicker">{g.data.category}</span>
-              <h3>{g.data.title}</h3>
-              <span class="meta">{[g.data.city, fmtDate(g.data.date)].filter(Boolean).join(' · ')}</span>
-            </div>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
+    </section>
+  )}
 
   <Join />
 </Base>

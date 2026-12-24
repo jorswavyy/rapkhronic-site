@@ -20,6 +20,7 @@ const [lead, ...rest] = items;
   </section>
   <section class="section">
     <div class="wrap">
+      {!lead && <div class="empty">New photo essays from RapKhronic are coming soon. Until then, explore our <a href="/stories/" style="color:var(--red)">Stories</a> and <a href="/media/" style="color:var(--red)">Media</a>.</div>}
       {lead && <div class="lead-row"><GalleryCard item={lead} big /><div class="grid" style="align-content:start">{rest.slice(0, 1).map((g) => <GalleryCard item={g} />)}</div></div>}
       <div class="grid g-3">{rest.slice(1).map((g) => <GalleryCard item={g} />)}</div>
     </div>
