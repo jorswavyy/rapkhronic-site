@@ -11,11 +11,19 @@ const videos = await getSorted('videos');
 const shorts = await getSorted('shorts');
 const galleries = await getSorted('photography');
 
-const lead = articles.find((a) => a.data.featured) ?? articles[0];
-const rest = articles.filter((a) => a !== lead);
-const stacked = rest.slice(0, 2);
-const trending = rest.slice(2, 8);
-const stories = articles.slice(0, 4);
+// Editorial slot lock: Trending (right rail) is reserved for News; the Cover Story and
+// the two stacked cards are reserved for original features, interviews and reviews.
+const isNews = (a: any) => String(a.data.category).toLowerCase() === 'news';
+const newsArticles = articles.filter(isNews);
+const editorialArticles = articles.filter((a) => !isNews(a));
+
+const lead = editorialArticles.find((a) => a.data.featured) ?? editorialArticles[0] ?? articles[0];
+const restEditorial = editorialArticles.filter((a) => a !== lead);
+const stacked = restEditorial.slice(0, 2);
+const trending = newsArticles.length >= 6
+  ? newsArticles.slice(0, 6)
+  : [...newsArticles, ...restEditorial.filter((a) => !stacked.includes(a))].slice(0, 6);
+const stories = editorialArticles.slice(0, 4);
 const featVideo = videos.find((v) => v.data.featured) ?? videos[0];
 const episodes = videos.filter((v) => v !== featVideo).slice(0, 4);
 
