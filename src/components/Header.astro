@@ -5,38 +5,29 @@ import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 const path = Astro.url.pathname;
 const isCurrent = (n: { match: string[] }) => n.match.some((m) => path === m || path.startsWith(m + '/'));
-const today = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
 const socials = Object.entries(settings.socials).filter(([, v]) => v);
 ---
-<div class="topbar">
+<header class="site-header" id="nav">
   <div class="wrap">
-    <span class="date">{today}</span>
-    <div class="socials">
-      {socials.map(([k, v]) => <a href={v} target="_blank" rel="noopener" aria-label={k}><Icon name={k} /></a>)}
-    </div>
-  </div>
-</div>
-<header class="masthead">
-  <a href="/" class="brand" aria-label="RapKhronic home">
-    <Logo variant="horizontal" class="masthead-logo" loading="eager" />
-  </a>
-  <div class="tagline">{settings.tagline}</div>
-</header>
-<nav class="nav" id="nav" aria-label="Main">
-  <div class="wrap">
-    <a href="/" class="mini-logo" aria-label="RapKhronic home">
-      <Logo variant="horizontal" class="mini-horizontal" />
-      <Logo variant="emblem" class="mini-emblem" />
+    <a href="/" class="brand-lockup" aria-label="RapKhronic home">
+      <Logo variant="horizontal" class="header-logo header-logo-h" loading="eager" />
+      <Logo variant="emblem" class="header-logo header-logo-e" loading="eager" />
+      <span class="header-tagline">{settings.tagline}</span>
     </a>
-    <ul>
-      {nav.map((n) => <li><a href={n.href} aria-current={isCurrent(n) ? 'page' : undefined}>{n.label}</a></li>)}
-    </ul>
-    <div class="actions">
+    <nav class="main-nav" aria-label="Main">
+      <ul>
+        {nav.map((n) => <li><a href={n.href} aria-current={isCurrent(n) ? 'page' : undefined}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <div class="header-socials">
+        {socials.map(([k, v]) => <a href={v} target="_blank" rel="noopener" aria-label={k}><Icon name={k} /></a>)}
+      </div>
       <a class="btn subscribe" href="/#join">Subscribe</a>
       <button class="menu-btn" id="menuBtn" aria-label="Open menu"><Icon name="menu" /></button>
     </div>
   </div>
-</nav>
+</header>
 <div class="ticker" role="region" aria-label="Latest">
   <div class="wrap">
     <span class="label">Just In</span>
@@ -50,11 +41,13 @@ const socials = Object.entries(settings.socials).filter(([, v]) => v);
     <a href="/">Home</a>
     {nav.map((n) => <a href={n.href}>{n.label}</a>)}
   </nav>
+  <div class="drawer-tagline">{settings.tagline}</div>
 </div>
 <script>
-  const nav = document.getElementById('nav')!;
-  const onScroll = () => nav.classList.toggle('stuck', nav.getBoundingClientRect().top <= 0 && window.scrollY > 120);
+  const header = document.getElementById('nav')!;
+  const onScroll = () => header.classList.toggle('stuck', window.scrollY > 8);
   window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
   const drawer = document.getElementById('drawer')!;
   document.getElementById('menuBtn')!.addEventListener('click', () => drawer.classList.add('open'));
   document.getElementById('drawerClose')!.addEventListener('click', () => drawer.classList.remove('open'));

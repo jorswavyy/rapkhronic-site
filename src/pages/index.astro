@@ -1,14 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
-import SectionHead from '../components/SectionHead.astro';
-import ArticleCard from '../components/ArticleCard.astro';
-import VideoCard from '../components/VideoCard.astro';
-import ShortCard from '../components/ShortCard.astro';
 import Join from '../components/Join.astro';
 import Sample from '../components/Sample.astro';
 import Icon from '../components/Icon.astro';
-import taxonomy from '../data/taxonomy.json';
-import { getSorted, getSeries, fmtDate, slugify, youtubeId } from '../lib/utils';
+import { getSorted, getSeries, fmtDate, youtubeId } from '../lib/utils';
 const seriesList = await getSeries();
 
 const articles = await getSorted('articles');
@@ -16,110 +11,171 @@ const videos = await getSorted('videos');
 const shorts = await getSorted('shorts');
 const galleries = await getSorted('photography');
 
-const hero = articles.find((a) => a.data.featured) ?? articles[0];
-const rest = articles.filter((a) => a !== hero);
-const trending = rest.slice(0, 4);
-const latest = rest.slice(4, 8).length ? rest.slice(4, 8) : rest.slice(0, 4);
+const lead = articles.find((a) => a.data.featured) ?? articles[0];
+const rest = articles.filter((a) => a !== lead);
+const stacked = rest.slice(0, 2);
+const trending = rest.slice(2, 8);
+const stories = articles.slice(0, 4);
 const featVideo = videos.find((v) => v.data.featured) ?? videos[0];
-const moreVideos = videos.filter((v) => v !== featVideo).slice(0, 4);
-const reviews = articles.filter((a) => ['Reviews', 'Interviews'].includes(a.data.category)).slice(0, 3);
+const episodes = videos.filter((v) => v !== featVideo).slice(0, 4);
 
-// photo strip: cover of newest gallery + photos across galleries
-const strip = galleries.slice(0, 1).map((g) => ({ img: g.data.cover, title: g.data.title, href: `/photography/${g.id}/`, sample: g.data.sample, cat: g.data.category }))
-  .concat(galleries.flatMap((g) => g.data.photos.slice(1, 3).map((p) => ({ img: p.image, title: g.data.title, href: `/photography/${g.id}/`, sample: g.data.sample, cat: g.data.category }))).slice(0, 8));
 const thumbOf = (v: any) => v.data.thumbnail || (youtubeId(v.data.url) ? `https://i.ytimg.com/vi/${youtubeId(v.data.url)}/hqdefault.jpg` : '/images/samples/sample-01.jpg');
+const shortThumb = (s: any) => s.data.thumbnail || (youtubeId(s.data.url) ? `https://i.ytimg.com/vi/${youtubeId(s.data.url)}/hqdefault.jpg` : '/images/samples/sample-vertical-01.jpg');
 ---
 <Base>
-  <div class="wrap">
-    <section class="hero">
-      {hero && (
-        <a class="hero-main" href={`/articles/${hero.id}/`}>
-          <div class="frame"><img src={hero.data.image} alt="" /></div>
-          <div class="shade"></div>
-          <div class="body">
-            <span class="tag">{hero.data.category}</span> <Sample show={hero.data.sample} />
-            <h1 class="display">{hero.data.title}</h1>
-            <p>{hero.data.excerpt}</p>
-            <div class="meta">By <b>{hero.data.author}</b> · {fmtDate(hero.data.date)}</div>
-          </div>
-        </a>
-      )}
-      <aside class="hero-side">
-        <div class="side-title">Trending Now</div>
-        {trending.map((a, i) => (
-          <a href={`/articles/${a.id}/`}>
-            <div class="frame r-1-1"><img src={a.data.image} alt="" loading="lazy" /></div>
-            <div>
-              <span class="num">0{i + 1}</span> <span class="kicker" style="margin-left:6px">{a.data.category}</span>
-              <h3>{a.data.title}</h3>
-              <div class="meta">{fmtDate(a.data.date)} <Sample show={a.data.sample} /></div>
-            </div>
+  <!-- Section 1: editorial hero grid -->
+  <section class="cx-hero">
+    <div class="wrap cx-hero-grid">
+      {lead && (
+        <article class="cx-lead">
+          <a class="frame r-16-10" href={`/articles/${lead.id}/`}>
+            <img src={lead.data.image} alt="" />
           </a>
-        ))}
-      </aside>
-    </section>
-  </div>
+          <div class="cx-kicker-row"><span class="kicker">{lead.data.category}</span><Sample show={lead.data.sample} /></div>
+          <h1 class="cx-headline cx-headline-xl"><a href={`/articles/${lead.id}/`}>{lead.data.title}</a></h1>
+          <p class="cx-deck">{lead.data.excerpt}</p>
+          <div class="meta">By <b>{lead.data.author}</b> · {fmtDate(lead.data.date)}</div>
+        </article>
+      )}
 
-  <section class="section">
-    <div class="wrap">
-      <SectionHead title="Latest" accent="News" href="/news/" />
-      <div class="grid g-4 compact-m">{latest.map((a) => <ArticleCard item={a} />)}</div>
+      <div class="cx-stack">
+        {stacked.map((a) => (
+          <article class="cx-card">
+            <a class="frame r-16-9" href={`/articles/${a.id}/`}>
+              <img src={a.data.image} alt="" loading="lazy" />
+            </a>
+            <div class="cx-kicker-row"><span class="kicker">{a.data.category}</span><Sample show={a.data.sample} /></div>
+            <h2 class="cx-headline"><a href={`/articles/${a.id}/`}>{a.data.title}</a></h2>
+            <div class="meta">{fmtDate(a.data.date)}</div>
+          </article>
+        ))}
+      </div>
+
+      <aside class="cx-trending">
+        <div class="cx-rail-title"><span>Trending</span></div>
+        <ol>
+          {trending.map((a, i) => (
+            <li>
+              <a href={`/articles/${a.id}/`}>
+                <span class="num">{String(i + 1).padStart(2, '0')}</span>
+                <span class="cx-trend-body">
+                  <span class="kicker">{a.data.category}</span>
+                  <span class="cx-trend-title">{a.data.title}</span>
+                  <span class="meta">{fmtDate(a.data.date)}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </aside>
     </div>
   </section>
 
-  <section class="section video-band" style="padding-top:clamp(40px,6vw,72px)">
+  <!-- Section 2: dark Latest Episodes band -->
+  <section class="cx-dark" id="episodes">
     <div class="wrap">
-      <SectionHead title="Watch" accent="RapKhronic TV" href="/media/" more="All media" />
-      <div class="series-pills">
-        {seriesList.map((s) => <a class="series-link" href={`/videos/series/${s.id}/`}>{s.data.title}</a>)}
+      <div class="cx-dark-head">
+        <h2 class="display">Latest <em>Episodes</em></h2>
+        <div class="cx-series-links">
+          {seriesList.map((s) => <a href={`/videos/series/${s.id}/`}>{s.data.title}</a>)}
+        </div>
+        <a class="more" href="/media/">All Media →</a>
       </div>
-      <div class="video-feature">
-        {featVideo && <VideoCard item={featVideo} big />}
-        <div class="list">
-          {moreVideos.map((v) => (
-            <a href={`/videos/${v.id}/`} class="card">
-              <div class="frame r-16-9">
-                <img src={thumbOf(v)} alt="" loading="lazy" />
-                <div class="play"><span style="width:38px;height:38px"><Icon name="play" /></span></div>
-                {v.data.duration && <span class="duration">{v.data.duration}</span>}
+
+      <div class="cx-dark-body">
+      <div class="cx-episodes">
+        {featVideo && (
+          <a class="cx-spot" href={`/videos/${featVideo.id}/`}>
+            <div class="frame r-16-9">
+              <img src={thumbOf(featVideo)} alt="" />
+              <span class="play"><span><Icon name="play" /></span></span>
+              {featVideo.data.duration && <span class="duration">{featVideo.data.duration}</span>}
+            </div>
+            <div class="cx-spot-body">
+            <span class="kicker">{featVideo.data.series ?? 'Video'}</span>
+            <h3 class="cx-spot-title">{featVideo.data.title}</h3>
+            {featVideo.data.excerpt && <p>{featVideo.data.excerpt}</p>}
+            <span class="meta">{fmtDate(featVideo.data.date)}</span>
+            </div>
+          </a>
+        )}
+      <div class="cx-ep-grid">
+        {episodes.map((v) => (
+          <a class="cx-ep" href={`/videos/${v.id}/`}>
+            <div class="frame r-16-9">
+              <img src={thumbOf(v)} alt="" loading="lazy" />
+              <span class="play"><span><Icon name="play" /></span></span>
+              {v.data.duration && <span class="duration">{v.data.duration}</span>}
+            </div>
+            <span class="kicker">{v.data.series ?? 'Video'}</span>
+            <h3>{v.data.title}</h3>
+            <span class="meta">{fmtDate(v.data.date)}</span>
+          </a>
+        ))}
+      </div>
+      </div>
+
+      <div class="cx-shorts">
+        <div class="cx-dark-subhead">
+          <h3 class="display">Shorts <em>&amp; Reels</em></h3>
+          <a class="more" href="/media/?filter=shorts">All Shorts →</a>
+        </div>
+        <div class="cx-shorts-row">
+          {shorts.slice(0, 12).map((s) => (
+            <a class="cx-short" href={`/shorts/${s.id}/`}>
+              <div class="frame r-9-16">
+                <img src={shortThumb(s)} alt="" loading="lazy" />
+                <span class="play"><span><Icon name="play" /></span></span>
               </div>
-              <div>
-                <span class="kicker">{v.data.series ?? 'Video'}</span>
-                <h3>{v.data.title}</h3>
-                <div class="meta">{fmtDate(v.data.date)} <Sample show={v.data.sample} /></div>
-              </div>
+              <span class="cx-short-title">{s.data.title}</span>
             </a>
           ))}
         </div>
       </div>
+      </div>
     </div>
   </section>
 
-  <section class="section" style="padding-top:clamp(40px,6vw,72px)">
+  <!-- Section 3: stories & features + through the lens -->
+  <section class="section cx-stories">
     <div class="wrap">
-      <SectionHead title="Shorts" accent="& Reels" href="/media/?filter=shorts" />
-      <div class="shorts-row">{shorts.slice(0, 12).map((s) => <ShortCard item={s} />)}</div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <SectionHead title="Through the" accent="Lens" href="/stories/?filter=photos" more="All photo essays" />
-      <div class="photo-strip">
-        {strip.map((p) => (
-          <a href={p.href}>
-            <div class="frame r-1-1"><img src={p.img} alt="" loading="lazy" /></div>
-            <div class="cap"><span class="kicker">{p.cat}</span><h3>{p.title}</h3></div>
-          </a>
+      <div class="section-head">
+        <h2>Stories <em>&amp; Features</em></h2>
+        <a class="more" href="/stories/">All Stories →</a>
+      </div>
+      <div class="cx-feature-grid">
+        {stories.map((a) => (
+          <article class="cx-card">
+            <a class="frame r-4-3" href={`/articles/${a.id}/`}>
+              <img src={a.data.image} alt="" loading="lazy" />
+            </a>
+            <div class="cx-kicker-row"><span class="kicker">{a.data.category}</span><Sample show={a.data.sample} /></div>
+            <h3 class="cx-headline"><a href={`/articles/${a.id}/`}>{a.data.title}</a></h3>
+            <div class="meta">By <b>{a.data.author}</b> · {fmtDate(a.data.date)}</div>
+          </article>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section cx-lens">
     <div class="wrap">
-      <SectionHead title="Reviews &" accent="Interviews" href="/stories/?filter=reviews" />
-      <div class="grid g-3 compact-m">{reviews.map((a) => <ArticleCard item={a} ratio="r-4-3" />)}</div>
+      <div class="section-head">
+        <h2>Through <em>The Lens</em></h2>
+        <a class="more" href="/stories/?filter=photos">All Photo Essays →</a>
+      </div>
+      <div class="cx-lens-grid">
+        {galleries.slice(0, 5).map((g, i) => (
+          <a class:list={['cx-lens-item', { lead: i === 0 }]} href={`/photography/${g.id}/`}>
+            <div class="frame"><img src={g.data.cover} alt="" loading="lazy" /></div>
+            <div class="cx-lens-cap">
+              <span class="kicker">{g.data.category}</span>
+              <h3>{g.data.title}</h3>
+              <span class="meta">{[g.data.city, fmtDate(g.data.date)].filter(Boolean).join(' · ')}</span>
+            </div>
+          </a>
+        ))}
+      </div>
     </div>
   </section>
 
