@@ -6,7 +6,7 @@ thumbnail: "/images/youtube/ss2OiC7Nt-k.jpg"
 series: "Beat Breakdowns"
 duration: "12:02"
 excerpt: "“Get Away” by Loe Shimmy (Prod. by VinceMadeTheBeat) Floating somewhere between dreams and deep space, “Get Away” is more than just a song — it’s a sonic escape. Florida’s own VinceMadeTheBeat describes the beat as one of the…"
-featured: false
+featured: true
 sample: false
 draft: false
 ---

@@ -3,12 +3,15 @@ import Base from '../layouts/Base.astro';
 import SectionHead from '../components/SectionHead.astro';
 import VideoCard from '../components/VideoCard.astro';
 import ShortCard from '../components/ShortCard.astro';
-import { getSorted, getSeries } from '../lib/utils';
+import { getSorted, getSeries, curatedShowcase } from '../lib/utils';
 
 const videos = await getSorted('videos');
 const shorts = await getSorted('shorts');
 const seriesList = await getSeries();
-const lead = videos.find((v) => v.data.featured) ?? videos[0];
+// Top of the Media page leads with the same curated 5-episode mix as the homepage.
+const showcase = curatedShowcase(videos, 5);
+const lead = showcase[0];
+const showcaseSide = showcase.slice(1, 5);
 const docs = videos.filter((v) => /documentar/i.test(v.data.title) || /documentar/i.test(v.data.series ?? ''));
 const general = videos.filter((v) => !v.data.series || !seriesList.some((s) => s.data.title === v.data.series));
 ---
@@ -32,8 +35,8 @@ const general = videos.filter((v) => !v.data.series || !seriesList.some((s) => s
       <div class="media-feature">
         <VideoCard item={lead} big />
         <div class="media-feature-side">
-          <span class="kicker">Latest from the series</span>
-          {videos.filter((v) => v !== lead).slice(0, 3).map((v) => (
+          <span class="kicker">Featured episodes</span>
+          {showcaseSide.map((v) => (
             <a href={`/videos/${v.id}/`} class="card">
               <div class="frame r-16-9">
                 <img src={v.data.thumbnail || '/images/samples/sample-01.jpg'} alt="" loading="lazy" />

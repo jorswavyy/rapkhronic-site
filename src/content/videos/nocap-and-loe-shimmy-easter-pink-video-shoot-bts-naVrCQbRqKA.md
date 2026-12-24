@@ -2,7 +2,7 @@
 title: "NOCAP AND LOE SHIMMY \"EASTER PINK\" VIDEO SHOOT (BTS)"
 date: "2024-08-10"
 url: "https://www.youtube.com/watch?v=naVrCQbRqKA"
-thumbnail: "/images/youtube/naVrCQbRqKA.jpg"
+thumbnail: "/images/features/nocap-loe-shimmy-easter-pink-bts.jpg"
 series: "Studio Sessions & Vlogs"
 duration: "18:16"
 excerpt: "Behind the Scenes of Loe Shimmy & NoCap – Easter Pink (Official BTS)"

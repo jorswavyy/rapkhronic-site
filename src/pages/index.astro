@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Join from '../components/Join.astro';
 import Sample from '../components/Sample.astro';
 import Icon from '../components/Icon.astro';
-import { getSorted, getSeries, fmtDate, youtubeId } from '../lib/utils';
+import { getSorted, getSeries, fmtDate, youtubeId, curatedShowcase } from '../lib/utils';
 const seriesList = await getSeries();
 
 const articles = await getSorted('articles');
@@ -24,8 +24,10 @@ const trending = newsArticles.length >= 6
   ? newsArticles.slice(0, 6)
   : [...newsArticles, ...restEditorial.filter((a) => !stacked.includes(a))].slice(0, 6);
 const stories = editorialArticles.slice(0, 4);
-const featVideo = videos.find((v) => v.data.featured) ?? videos[0];
-const episodes = videos.filter((v) => v !== featVideo).slice(0, 4);
+// Curated showcase: VinceMadeTheBeat spotlight + 4 episodes across RapKhronic's lanes.
+const showcase = curatedShowcase(videos, 5);
+const featVideo = showcase[0];
+const episodes = showcase.slice(1, 5);
 
 const thumbOf = (v: any) => v.data.thumbnail || (youtubeId(v.data.url) ? `https://i.ytimg.com/vi/${youtubeId(v.data.url)}/hqdefault.jpg` : '/images/samples/sample-01.jpg');
 const shortThumb = (s: any) => s.data.thumbnail || (youtubeId(s.data.url) ? `https://i.ytimg.com/vi/${youtubeId(s.data.url)}/hqdefault.jpg` : '/images/samples/sample-vertical-01.jpg');

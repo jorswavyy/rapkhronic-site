@@ -45,3 +45,38 @@ export async function getSeries() {
   const all = await getCollection('series');
   return all.sort((a, b) => a.data.order - b.data.order);
 }
+
+
+/**
+ * Curated front-page "Latest Episodes" showcase (also leads the Media page).
+ * A deliberate mix across RapKhronic's lanes: Beat Breakdowns (VinceMadeTheBeat,
+ * PepperJack Zoe, 808Marv), Story Behind The Artist, and Studio Sessions & Vlogs.
+ * The first slug is the big spotlight.
+ */
+export const curatedEpisodeIds = [
+  'inside-the-beat-get-away-by-loe-shimmy-x-kodak-black-ft-ss2OiC7Nt-k',
+  'inside-the-beat-what-a-time-to-be-alive-by-fcg-heem-ft-WfZHif5meCk',
+  'inside-the-beat-lost-by-its-hab-breakdwon-ft-808-marv-Ztvpfk1_-uw',
+  'souljarilla-story-behind-the-artist-MiLs7mynpGA',
+  'nocap-and-loe-shimmy-easter-pink-video-shoot-bts-naVrCQbRqKA',
+];
+
+/**
+ * Returns the curated showcase videos in order, filled from the newest remaining
+ * videos only if a curated slug is missing.
+ */
+export function curatedShowcase<T extends { id: string; data: { featured?: boolean } }>(videos: T[], count = 5): T[] {
+  const picked = curatedEpisodeIds
+    .map((id) => videos.find((v) => v.id.toLowerCase() === id.toLowerCase()))
+    .filter((v): v is T => Boolean(v));
+  if (picked[0]?.id.toLowerCase() !== curatedEpisodeIds[0].toLowerCase()) {
+    // Spotlight missing: fall back to the featured video for the first slot.
+    const feat = videos.find((v) => v.data.featured);
+    if (feat && !picked.includes(feat)) picked.unshift(feat);
+  }
+  for (const v of videos) {
+    if (picked.length >= count) break;
+    if (!picked.includes(v)) picked.push(v);
+  }
+  return picked.slice(0, count);
+}

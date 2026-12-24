@@ -6,7 +6,7 @@ thumbnail: "/images/youtube/jsp43vwfIw8.jpg"
 series: "Studio Cookups"
 duration: "8:48"
 excerpt: "KingNathan, Exavis & Regi — Studio Cockup Vlog 🎥🎶"
-featured: true
+featured: false
 sample: false
 draft: false
 ---
