@@ -60,7 +60,7 @@ const seriesBlocks = seriesList.map((s) => {
   {seriesBlocks.map(({ s, eps, cols }) => eps.length > 0 && (
     <section class="section media-hub media-series" data-block={s.id} id={s.id}>
       <div class="wrap">
-        <SectionHead title={s.data.title} accent={`· ${eps.length} videos`} href={`/videos/series/${s.id}/`} more="Full series" />
+        <SectionHead title={s.data.title} href={`/videos/series/${s.id}/`} more="Full series" />
         <div class={`grid ${cols}`}>
           {eps.map((v, i) => (
             <div class:list={['media-item', { 'media-extra': i >= PREVIEW }]}><VideoCard item={v} /></div>
