@@ -26,8 +26,8 @@ backend:
 # Edit locally without logging in: run `npx decap-server` + `npm run dev`
 local_backend: true
 
-site_url: https://rapkhronic.netlify.app
-display_url: https://rapkhronic.netlify.app
+site_url: https://rapkhronic.com
+display_url: https://rapkhronic.com
 logo_url: /brand/RapKhronic-Logo-Primary-Stacked-on-light.svg
 
 media_folder: public/images/uploads

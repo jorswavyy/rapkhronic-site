@@ -1,9 +1,9 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-// TODO after deploy: change `site` to your live URL (e.g. https://rapkhronic.netlify.app)
+// Live URL (custom domain on Netlify)
 export default defineConfig({
-  site: 'https://rapkhronic.netlify.app',
+  site: 'https://rapkhronic.com',
   trailingSlash: 'ignore',
   redirects: {
     '/videos/series/loe-shimmy-studio-sessions': '/videos/series/studio-sessions-and-vlogs/',
