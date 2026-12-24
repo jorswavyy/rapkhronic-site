@@ -10,7 +10,7 @@
 #    OAuth App whose callback URL is https://api.netlify.com/auth/done)
 backend:
   name: github
-  repo: YOUR-GITHUB-USERNAME/rapkhronic-site
+  repo: jorswavyy/rapkhronic-site
   branch: main
 
 # --- LOGIN OPTION B: email + password via Netlify Identity -------------
