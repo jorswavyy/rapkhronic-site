@@ -1,0 +1,194 @@
+# =====================================================================
+#  RAPKHRONIC ADMIN (Decap CMS). Your no-code dashboard at /admin
+#  See DEPLOY.md for step-by-step activation.
+# =====================================================================
+
+# --- LOGIN OPTION A (recommended): log in with GitHub -----------------
+# 1) Change `repo` below to YOUR-GITHUB-USERNAME/rapkhronic-site
+# 2) In Netlify: Project configuration > Access & security > OAuth >
+#    Install provider > GitHub (paste the Client ID + Secret of a GitHub
+#    OAuth App whose callback URL is https://api.netlify.com/auth/done)
+backend:
+  name: github
+  repo: jorswavyy/rapkhronic-site
+  branch: main
+
+# --- LOGIN OPTION B: email + password via Netlify Identity -------------
+# (lets you invite editors who don't have GitHub accounts)
+# Replace the backend block above with:
+# backend:
+#   name: git-gateway
+#   branch: main
+# ...then enable Identity + Git Gateway in Netlify, and add this line
+# to public/admin/index.html BEFORE the decap-cms script:
+#   <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+
+# Edit locally without logging in: run `npx decap-server` + `npm run dev`
+local_backend: true
+
+site_url: https://rapkhronic.com
+display_url: https://rapkhronic.com
+logo_url: /brand/RapKhronic-Logo-Primary-Stacked-on-light.svg
+
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+# Uncomment to get Drafts > In Review > Ready workflow before publishing
+# publish_mode: editorial_workflow
+
+collections:
+  # ------------------------------------------------------------ ARTICLES
+  - name: articles
+    label: "📰 Articles"
+    label_singular: Article
+    description: "News, reviews, interviews and features."
+    folder: src/content/articles
+    create: true
+    slug: "{{slug}}"
+    sortable_fields: [date, title, category]
+    summary: "{{title}} · {{category}} · {{date | date('MMM D, YYYY')}}"
+    view_filters:
+      - { label: "Samples (delete these)", field: sample, pattern: true }
+      - { label: Drafts, field: draft, pattern: true }
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Publish Date, name: date, widget: datetime, format: "YYYY-MM-DD" }
+      - label: Category
+        name: category
+        widget: select
+        options: ["News", "Reviews", "Interviews", "Features", "Film & TV"]
+      - { label: Author, name: author, widget: string, default: "RapKhronic Staff" }
+      - { label: "Summary (1–2 sentences shown on cards)", name: excerpt, widget: text }
+      - { label: Main Image, name: image, widget: image }
+      - { label: Image Caption / Photo Credit, name: imageCaption, widget: string, required: false }
+      - { label: Tags, name: tags, widget: list, required: false, hint: "Comma separated, e.g. atlanta, new music" }
+      - { label: "Feature on home page (big hero story)", name: featured, widget: boolean, default: false }
+      - { label: "Save as draft (hidden from site)", name: draft, widget: boolean, default: false }
+      - { label: "Sample / placeholder", name: sample, widget: boolean, default: false, hint: "Leave OFF for real posts" }
+      - { label: Story, name: body, widget: markdown, hint: "Write your article. Use the + button to add images; paste YouTube links as normal links." }
+
+  # --------------------------------------------------------- PHOTOGRAPHY
+  - name: photography
+    label: "📸 Photo Galleries"
+    label_singular: Gallery
+    description: "Concert & event coverage galleries."
+    folder: src/content/photography
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} · {{venue}} · {{date | date('MMM D, YYYY')}}"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Event Date, name: date, widget: datetime, format: "YYYY-MM-DD" }
+      - label: Category
+        name: category
+        widget: select
+        options: ["Concerts", "Festivals", "Studio Sessions", "Red Carpet & Events"]
+      - { label: Venue, name: venue, widget: string, required: false }
+      - { label: City, name: city, widget: string, required: false }
+      - { label: Photographer, name: photographer, widget: string, default: "RapKhronic" }
+      - { label: Cover Photo, name: cover, widget: image }
+      - { label: Short Description, name: excerpt, widget: text, required: false }
+      - label: Photos
+        name: photos
+        widget: list
+        summary: "{{fields.caption}}"
+        hint: "Click 'Add photos' for each shot. Drag to reorder."
+        fields:
+          - { label: Photo, name: image, widget: image }
+          - { label: Caption, name: caption, widget: string, required: false }
+      - { label: Feature on home page, name: featured, widget: boolean, default: false }
+      - { label: Save as draft, name: draft, widget: boolean, default: false }
+      - { label: "Sample / placeholder", name: sample, widget: boolean, default: false }
+      - { label: Write-up, name: body, widget: markdown, required: false }
+
+  # -------------------------------------------------------------- VIDEOS
+  - name: videos
+    label: "🎬 Videos"
+    label_singular: Video
+    description: "Paste a YouTube (or Instagram/TikTok) link. It embeds automatically."
+    folder: src/content/videos
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} · {{series}} · {{date | date('MMM D, YYYY')}}"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Publish Date, name: date, widget: datetime, format: "YYYY-MM-DD" }
+      - label: Series
+        name: series
+        widget: relation
+        collection: series
+        search_fields: [title]
+        value_field: title
+        display_fields: [title]
+        required: false
+        hint: "Pick the show this belongs to (leave empty for a general video). Create new shows under '📺 Series'."
+      - { label: "Video Link (YouTube, Instagram or TikTok)", name: url, widget: string, hint: "e.g. https://www.youtube.com/watch?v=XXXXXXXXXXX" }
+      - { label: "Custom Thumbnail (optional, YouTube's is used if empty)", name: thumbnail, widget: image, required: false }
+      - { label: "Length (e.g. 12:34)", name: duration, widget: string, required: false }
+      - { label: Short Description, name: excerpt, widget: text, required: false }
+      - { label: "Feature on home page (big video)", name: featured, widget: boolean, default: false }
+      - { label: Save as draft, name: draft, widget: boolean, default: false }
+      - { label: "Sample / placeholder", name: sample, widget: boolean, default: false }
+      - { label: "Full Description / Timestamps", name: body, widget: markdown, required: false }
+
+  # -------------------------------------------------------------- SERIES
+  - name: series
+    label: "📺 Series"
+    label_singular: Series
+    description: "Your shows (Studio Cookups, Beat Breakdowns, archive collections...). Each gets its own page."
+    folder: src/content/series
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} ({{status}})"
+    fields:
+      - { label: Series Name, name: title, widget: string, hint: "Don't rename after adding episodes, or re-pick the series on each episode." }
+      - { label: Description, name: description, widget: text, required: false }
+      - { label: Status, name: status, widget: select, options: ["ongoing", "archive"], default: "ongoing" }
+      - { label: Cover Image, name: cover, widget: image, required: false }
+      - { label: "Menu Order (1 = first)", name: order, widget: number, value_type: int, default: 10 }
+      - { label: "Sample / placeholder", name: sample, widget: boolean, default: false }
+
+  # -------------------------------------------------------------- SHORTS
+  - name: shorts
+    label: "⚡ Shorts & Reels"
+    label_singular: Short
+    description: "Paste a YouTube Shorts, Instagram Reel or TikTok link."
+    folder: src/content/shorts
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} · {{platform}}"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Date, name: date, widget: datetime, format: "YYYY-MM-DD" }
+      - { label: Platform, name: platform, widget: select, options: ["YouTube Shorts", "Instagram Reels", "TikTok"] }
+      - { label: "Link to the Short / Reel / TikTok", name: url, widget: string, hint: "Full link, e.g. https://www.tiktok.com/@rapkhronic/video/123... or https://www.instagram.com/reel/ABC123/" }
+      - { label: "Cover Image (vertical, recommended for IG/TikTok)", name: thumbnail, widget: image, required: false }
+      - { label: Caption, name: caption, widget: text, required: false }
+      - { label: Save as draft, name: draft, widget: boolean, default: false }
+      - { label: "Sample / placeholder", name: sample, widget: boolean, default: false }
+      - { label: Featured, name: featured, widget: boolean, default: false }
+
+  # ------------------------------------------------------------ SETTINGS
+  - name: settings
+    label: "⚙️ Site Settings"
+    editor: { preview: false }
+    files:
+      - name: general
+        label: "Social Links, Ticker & Contact"
+        file: src/data/settings.json
+        fields:
+          - { label: Site Name, name: siteName, widget: string }
+          - { label: Tagline, name: tagline, widget: string }
+          - { label: Site Description (Google/SEO), name: description, widget: text }
+          - { label: Contact Email, name: contactEmail, widget: string }
+          - { label: "Just In Ticker (top red bar)", name: justInTicker, widget: list, field: { label: Headline, name: item, widget: string } }
+          - label: Social Links (leave blank to hide)
+            name: socials
+            widget: object
+            fields:
+              - { label: Instagram, name: instagram, widget: string, required: false }
+              - { label: YouTube, name: youtube, widget: string, required: false }
+              - { label: TikTok, name: tiktok, widget: string, required: false }
+              - { label: X / Twitter, name: x, widget: string, required: false }
+              - { label: Facebook, name: facebook, widget: string, required: false }
+              - { label: Spotify, name: spotify, widget: string, required: false }
