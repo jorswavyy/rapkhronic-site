@@ -1,9 +1,9 @@
 ---
-title: "Inside Loe Shimmy's Zombieland: Halloween Chaos, Heavyweight Guests, and South Florida's Biggest Night"
+title: "Inside Loe Shimmy's Zombieland"
 date: "2026-11-01"
 category: "Features"
 author: "RapKhronic Staff"
-excerpt: "On Halloween night at Miramar Amphitheater, Loe Shimmy turned Zombieland into a full Halloween universe, with Brent Faiyaz, Sexyy Red, BigXthaPlug and Rob49 joining him onstage."
+excerpt: "Halloween chaos, heavyweight guests, and South Florida's biggest night at Miramar Amphitheater with Brent Faiyaz, Sexyy Red, BigXthaPlug, and Rob49."
 image: "/images/zombieland/cover-hero.jpg"
 imageCaption: "Loe Shimmy on the mic at Zombieland, Miramar Amphitheater. Photo: RapKhronic."
 tags: ["features", "cover story", "loe shimmy", "zombieland", "brent faiyaz", "sexyy red", "bigxthaplug", "rob49", "concert photography", "miramar"]
@@ -16,7 +16,7 @@ On Halloween night, October 31, 2026, fans got their first glimpse into Loe Shim
 
 ## Into the Haze
 
-Loe Shimmy stepped into the green stage fog in black leather overalls, a patterned headscarf, dark shades and a heavy diamond pendant, bringing the Zombieland world to life in front of the crowd. Arms stretched wide in the haze, he looked every bit the host of his own universe, and the green fog rolling across the stage made the whole scene feel like a scene out of a horror film.
+Loe Shimmy stepped into the green stage fog, bringing the Zombieland world to life in front of the crowd. Arms stretched wide in the haze, he looked every bit the host of his own universe, and the green fog rolling across the stage made the whole scene feel like a scene out of a horror film.
 
 <figure class="zl-photo">
   <img src="/images/zombieland/loe-shimmy-green-haze-arms-wide.jpg" alt="Loe Shimmy with arms wide open in green stage haze at Zombieland" loading="lazy" />
@@ -25,7 +25,7 @@ Loe Shimmy stepped into the green stage fog in black leather overalls, a pattern
 
 ## Heavyweight Guests
 
-The bill read like a statement. Special guests Brent Faiyaz, Sexyy Red, BigXthaPlug and Rob49 joined Loe Shimmy at Miramar, and each one brought a distinct look and energy to the Halloween stage.
+The bill read like a statement. Special guests Brent Faiyaz, Sexyy Red, BigXthaPlug and Rob49 joined Loe Shimmy at Miramar, and each one brought a distinct energy to the Halloween stage.
 
 Brent Faiyaz climbed up onto the stage monitors, arms raised against a blazing red LED backdrop. Out in the crowd, the love came right back at him: one fan held up a custom hand-painted portrait of Brent, a reminder of how personal a night like this can feel for the people in the audience.
 
@@ -40,11 +40,11 @@ Brent Faiyaz climbed up onto the stage monitors, arms raised against a blazing r
   </figure>
 </div>
 
-Sexyy Red went all-in on Halloween, performing in full blue Mystique body paint with red hair, while Loe Shimmy watched from behind her. It was one of the night's most striking visuals, a comic-book character dropped straight into the middle of Zombieland.
+Sexyy Red went all-in on the Halloween theme, with Loe Shimmy watching from behind her. It was one of the night's most striking moments, a comic-book character dropped straight into the middle of Zombieland.
 
 <figure class="zl-photo">
-  <img src="/images/zombieland/sexyy-red-mystique-stage.jpg" alt="Sexyy Red performing in full blue Mystique body paint with Loe Shimmy behind her" loading="lazy" />
-  <figcaption>Sexyy Red in full blue Mystique body paint, with Loe Shimmy behind her. Photo: RapKhronic.</figcaption>
+  <img src="/images/zombieland/sexyy-red-mystique-stage.jpg" alt="Sexyy Red performing on the Zombieland stage with Loe Shimmy behind her" loading="lazy" />
+  <figcaption>Sexyy Red onstage at Zombieland, with Loe Shimmy behind her. Photo: RapKhronic.</figcaption>
 </figure>
 
 BigXthaPlug commanded the stage through thick blue smoke and twin spotlights, while Rob49 brought high-energy stage presence to Miramar.

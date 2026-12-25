@@ -39,7 +39,7 @@ photos:
     label: "Gr8ness & Acoustic Guitar"
     caption: "Gr8ness performs alongside the acoustic guitarist at Sesh With Gr8ness: Strings & Soul."
   - image: "/images/strings-and-soul/ladies-love-gr8ness-roses.jpg"
-    label: "Ladies Love Gr8ness — Paula's Garden"
+    label: "Paula's Garden"
     caption: "Custom \"Ladies Love Gr8ness\" roses from Paula's Garden inside Terrace Rooftop Lounge."
 ---
 

@@ -1,9 +1,9 @@
 ---
-title: "Inside GR8NESS's \"Strings & Soul\": An Intimate Acoustic Night at Terrace Rooftop Lounge"
+title: "Inside GR8NESS's \"Strings & Soul\""
 date: "2026-10-24"
 category: "Features"
 author: "RapKhronic Staff"
-excerpt: "On October 23 at Terrace Rooftop Lounge in Pompano Beach, GR8NESS presented Strings & Soul, an intimate acoustic night with Nadianicole, Gucciana and Waynella backed by live acoustic guitar."
+excerpt: "An intimate acoustic night at Terrace Rooftop Lounge in Pompano Beach with Nadianicole, Gucciana, Waynella, and Gr8ness."
 image: "/images/strings-and-soul/cover-hero.jpg"
 imageLabel: "Nadianicole"
 imageCaption: "Nadianicole and the acoustic guitarist perform under the Strings & Soul backdrop at Terrace Rooftop Lounge. Photo: RapKhronic."
@@ -54,7 +54,7 @@ Gr8ness sat at the microphone, eyes closed, feeling every note of his acoustic s
 Among the details at the front of the stage were custom "Ladies Love Gr8ness" roses from Paula's Garden. They fit a night that stayed personal and close.
 
 <figure class="zl-photo">
-  <p class="photo-artist">Ladies Love Gr8ness — Paula's Garden</p>
+  <p class="photo-artist">Paula's Garden</p>
   <img src="/images/strings-and-soul/ladies-love-gr8ness-roses.jpg" alt="Custom Ladies Love Gr8ness roses from Paula's Garden inside Terrace Rooftop Lounge" loading="lazy" />
   <figcaption>Custom "Ladies Love Gr8ness" roses from Paula's Garden inside Terrace Rooftop Lounge. Photo: RapKhronic.</figcaption>
 </figure>
