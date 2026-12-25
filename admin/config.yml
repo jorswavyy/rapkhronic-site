@@ -57,7 +57,7 @@ collections:
         name: category
         widget: select
         options: ["News", "Reviews", "Interviews", "Features", "Film & TV"]
-      - { label: Author, name: author, widget: string, default: "RapKhronic Staff" }
+      - { label: Author, name: author, widget: string, default: "RapKhronic" }
       - { label: "Summary (1–2 sentences shown on cards)", name: excerpt, widget: text }
       - { label: Main Image, name: image, widget: image }
       - { label: Image Caption / Photo Credit, name: imageCaption, widget: string, required: false }
