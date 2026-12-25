@@ -6,7 +6,7 @@ venue: "Terrace Rooftop Lounge"
 city: "Pompano Beach, FL"
 photographer: "RapKhronic"
 cover: "/images/zandys-popup/cover-hero.jpg"
-excerpt: "Gr8ness, FSO Pete, Sam1k and DJ No Limit at the Zandy's x This Is Terps ShopNGo pop-up, part of Sesh With Gr8ness, at Terrace Rooftop Lounge in Pompano Beach, shot by RapKhronic."
+excerpt: "Gr8ness, FSO Pete, Sam1k and DJ No Limit at the Zandy's x This Is Terps ShopNGo pop-up, part of Sesh With Gr8ness, at Terrace Rooftop Lounge in Pompano Beach. 26coop was also in the building alongside Sam1k. Shot by RapKhronic."
 featured: false
 sample: false
 draft: false
@@ -27,11 +27,11 @@ photos:
     label: "DJ No Limit"
     caption: "DJ No Limit on the decks at the Zandy's x This Is Terps ShopNGo Pop-Up."
   - image: "/images/zandys-popup/sam1k-in-the-room.jpg"
-    label: "Sam1k"
-    caption: "Sam1k (left) in the room at Terrace Rooftop Lounge."
+    label: "Sam1k & 26coop"
+    caption: "Sam1k (left) and 26coop in the room at Terrace Rooftop Lounge."
   - image: "/images/zandys-popup/sam1k-backstage.jpg"
-    label: "Sam1k"
-    caption: "Sam1k (left) among guests at Terrace Rooftop Lounge."
+    label: "Sam1k & 26coop"
+    caption: "Sam1k (left) and 26coop among guests at Terrace Rooftop Lounge."
   - image: "/images/zandys-popup/crowd-lounge-atmosphere.jpg"
     label: "The Crowd"
     caption: "Guests settle into the lounge at the Zandy's x This Is Terps ShopNGo Pop-Up."
@@ -39,4 +39,4 @@ photos:
 
 November 22, 2026, at Terrace Rooftop Lounge in Pompano Beach, Florida. Zandy's brought its ShopNGo pop-up together with This Is Terps, presented as part of Sesh With Gr8ness.
 
-RapKhronic arrived later in the evening, after the event had started early. The night still held sets from Gr8ness, FSO Pete and Sam1k, with DJ No Limit on the decks. It was a night full of energy at the lounge, carried by the performances on stage and the crowd in the room.
+RapKhronic arrived later in the evening, after the event had started early. The night still held sets from Gr8ness, FSO Pete and Sam1k, with DJ No Limit on the decks. 26coop was also in the building alongside Sam1k. It was a night full of energy at the lounge, carried by the performances on stage and the crowd in the room.
