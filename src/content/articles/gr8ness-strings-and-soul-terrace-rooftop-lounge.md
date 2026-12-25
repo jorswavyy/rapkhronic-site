@@ -5,6 +5,7 @@ category: "Features"
 author: "RapKhronic Staff"
 excerpt: "On October 23 at Terrace Rooftop Lounge in Pompano Beach, GR8NESS presented Strings & Soul, an intimate acoustic night with Nadianicole, Gucciana and Waynella backed by live acoustic guitar."
 image: "/images/strings-and-soul/cover-hero.jpg"
+imageLabel: "Nadianicole"
 imageCaption: "Nadianicole and the acoustic guitarist perform under the Strings & Soul backdrop at Terrace Rooftop Lounge. Photo: RapKhronic."
 tags: ["features", "gr8ness", "strings & soul", "nadianicole", "gucciana", "waynella", "pompano beach", "concert photography"]
 featured: false
@@ -18,38 +19,42 @@ There was something truly genuine about this night. Artists gathered together, s
 
 ## Close Enough to Hear Every String
 
-Terrace Rooftop Lounge is a restaurant, bar and lounge, and the Strings & Soul setup kept the room close. Each singer sat or stood at a microphone with the acoustic guitarist just behind them, and the Sesh With Gr8ness: Strings & Soul screen filled the wall at their backs. A bucket of roses sat at the front of the stage. Nadianicole, in a yellow top, sang with her eyes closed while the guitarist played behind her.
+Terrace Rooftop Lounge kept the night close. Each singer worked a microphone with the acoustic guitarist just behind them, and the Sesh With Gr8ness: Strings & Soul screen filled the wall at their backs. Stripped to a voice and a guitar, the songs had room to breathe, and the room could hear every string.
 
 The atmosphere was filled with a beautiful energy — an unspoken connection between the artists, the musician, and the crowd. It was more than just a performance; it was a moment of pure expression, where the music spoke, the audience felt, and everyone became part of the experience.
 
 ## Four Voices, One Guitar
 
-Gucciana came to the microphone in a pink jacket, smiling between verses while the acoustic guitarist backed her set. With the arrangement stripped down to a voice and a guitar, the performance stayed on the song itself.
+Nadianicole, Gucciana, Waynella and Gr8ness each took the microphone with the same acoustic backing. With the arrangement pared down, the night stayed on the songs themselves: the phrasing, the tone, and the way each voice sat against the guitar.
 
 <figure class="zl-photo">
+  <p class="photo-artist">Gucciana</p>
   <img src="/images/strings-and-soul/gucciana-smiling-between-verses.jpg" alt="Gucciana smiling between verses with the acoustic guitarist behind her at Strings & Soul" loading="lazy" />
   <figcaption>Gucciana smiles between verses, with the acoustic guitarist backing her set. Photo: RapKhronic.</figcaption>
 </figure>
 
-Waynella, in blue jeans and a black top, lit up the stage at Terrace Rooftop Lounge. In one moment she held the microphone out toward the crowd, with the acoustic guitarist playing behind her.
+Waynella held the microphone out toward the crowd, drawing the room into the song while the acoustic guitarist played behind her.
 
 <figure class="zl-photo">
+  <p class="photo-artist">Waynella</p>
   <img src="/images/strings-and-soul/waynella-mic-to-the-crowd.jpg" alt="Waynella extending the mic to the crowd as the acoustic guitarist plays behind her" loading="lazy" />
   <figcaption>Waynella extends the mic to the crowd as the acoustic guitarist plays behind her. Photo: RapKhronic.</figcaption>
 </figure>
 
-Gr8ness sat at the mic in a white shirt, eyes closed, feeling every note of his acoustic set. In another frame he stood at the microphone with the acoustic guitarist seated beside him, the Sesh With Gr8ness screen behind them.
+Gr8ness sat at the microphone, eyes closed, feeling every note of his acoustic set. In another frame he stood at the microphone with the acoustic guitarist seated beside him, the Sesh With Gr8ness screen behind them.
 
 <figure class="zl-photo">
+  <p class="photo-artist">Gr8ness</p>
   <img src="/images/strings-and-soul/gr8ness-seated-eyes-closed.jpg" alt="Gr8ness seated at the mic, eyes closed, during his acoustic set at Strings & Soul" loading="lazy" />
   <figcaption>Gr8ness, seated at the mic with his eyes closed, feeling every note of his acoustic set. Photo: RapKhronic.</figcaption>
 </figure>
 
 ## The Roses at the Front of the Room
 
-Among the details in the room were custom "Ladies Love Gr8ness" roses from Paula's Garden, held up in front of the lounge's pink seating. They fit a night that stayed personal and close.
+Among the details at the front of the stage were custom "Ladies Love Gr8ness" roses from Paula's Garden. They fit a night that stayed personal and close.
 
 <figure class="zl-photo">
+  <p class="photo-artist">Ladies Love Gr8ness — Paula's Garden</p>
   <img src="/images/strings-and-soul/ladies-love-gr8ness-roses.jpg" alt="Custom Ladies Love Gr8ness roses from Paula's Garden inside Terrace Rooftop Lounge" loading="lazy" />
   <figcaption>Custom "Ladies Love Gr8ness" roses from Paula's Garden inside Terrace Rooftop Lounge. Photo: RapKhronic.</figcaption>
 </figure>

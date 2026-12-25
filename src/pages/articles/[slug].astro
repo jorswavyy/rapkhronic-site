@@ -33,6 +33,7 @@ const enc = encodeURIComponent;
       </div>
     </header>
     <figure class="article-hero" style="margin:0 auto">
+      {d.imageLabel && <p class="photo-artist">{d.imageLabel}</p>}
       <div class="frame r-16-9"><img src={d.image} alt={d.imageCaption ?? ''} /></div>
       {d.imageCaption && <figcaption>{d.imageCaption}</figcaption>}
     </figure>

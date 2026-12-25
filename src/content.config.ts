@@ -19,6 +19,7 @@ const articles = defineCollection({
     excerpt: z.string(),
     image: z.string(),
     imageCaption: z.string().optional(),
+    imageLabel: z.string().optional(),
     tags: z.array(z.string()).default([]),
   }),
 });
@@ -34,7 +35,7 @@ const photography = defineCollection({
     cover: z.string(),
     excerpt: z.string().optional(),
     photos: z
-      .array(z.object({ image: z.string(), caption: z.string().optional() }))
+      .array(z.object({ image: z.string(), label: z.string().optional(), caption: z.string().optional() }))
       .default([]),
   }),
 });

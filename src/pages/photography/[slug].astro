@@ -32,6 +32,7 @@ const more = all.filter((g) => g.id !== item.id).slice(0, 3);
     <div class="masonry" id="gallery">
       {d.photos.map((p, i) => (
         <figure data-i={i}>
+          {p.label && <p class="photo-artist">{p.label}</p>}
           <img src={p.image} alt={p.caption ?? ''} loading="lazy" />
           {p.caption && <figcaption>{p.caption}</figcaption>}
         </figure>
