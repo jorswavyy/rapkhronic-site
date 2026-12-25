@@ -24,7 +24,6 @@ const seriesBlocks = seriesList.map((s) => {
     <div class="wrap">
       <div class="crumbs"><a href="/">Home</a><span>/</span>Media</div>
       <h1 class="display">RapKhronic <em>Media</em></h1>
-      <p>Every video in one place: Beat Breakdowns, Studio Vlogs, Docu-Series, Behind The Scenes &amp; Music Videos, and Shorts &amp; Reels.</p>
       <div class="subnav tabs media-tabs" id="mediaTabs" aria-label="Media filters">
         <button type="button" class="tab active" data-filter="all">All</button>
         {seriesList.map((s) => <button type="button" class="tab" data-filter={s.id}>{s.data.title}</button>)}

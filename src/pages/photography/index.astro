@@ -11,7 +11,6 @@ const [lead, ...rest] = items;
     <div class="wrap">
       <div class="crumbs"><a href="/">Home</a><span>/</span>Photography</div>
       <h1 class="display">Through The <em>Lens</em></h1>
-      <p>Front-row concert coverage, festivals, studio sessions and events, shot by RapKhronic.</p>
       <div class="subnav">
         <a class="pill active" href="/photography/">All</a>
         {taxonomy.photoCategories.map((c) => <a class="pill" href={`/photography/category/${slugify(c)}/`}>{c}</a>)}

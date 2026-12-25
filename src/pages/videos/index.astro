@@ -12,7 +12,6 @@ const lead = items.find((v) => v.data.featured) ?? items[0];
     <div class="wrap">
       <div class="crumbs"><a href="/">Home</a><span>/</span>Videos</div>
       <h1 class="display">RapKhronic <em>TV</em></h1>
-      <p>Beat breakdowns, studio vlogs, docu-series and behind-the-scenes footage, straight from the RapKhronic YouTube channel.</p>
       <div class="subnav">
         <a class="pill active" href="/videos/">All</a>
         {seriesList.map((s) => <a class="pill" href={`/videos/series/${s.id}/`}>{s.data.title}</a>)}
