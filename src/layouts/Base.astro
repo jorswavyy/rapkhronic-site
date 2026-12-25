@@ -3,6 +3,7 @@ import '../styles/global.css';
 import settings from '../data/settings.json';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Search from '../components/Search.astro';
 interface Props { title?: string; description?: string; image?: string; }
 const { title, description = settings.description, image = '/images/og-default.jpg' } = Astro.props;
 const fullTitle = title ? `${title} | RapKhronic` : `RapKhronic — ${settings.tagline}`;
@@ -34,5 +35,6 @@ const ogImage = new URL(image, Astro.site);
     <Header />
     <main><slot /></main>
     <Footer />
+    <Search />
   </body>
 </html>

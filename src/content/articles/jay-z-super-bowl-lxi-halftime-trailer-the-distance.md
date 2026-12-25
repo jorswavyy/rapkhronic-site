@@ -2,7 +2,7 @@
 title: "Jay-Z Drops First Super Bowl LXI Halftime Trailer \"The Distance,\" Narrated by Rumi Carter"
 date: "2026-12-22"
 category: "News"
-author: "RapKhronic Staff"
+author: "RapKhronic"
 excerpt: "Apple Music released \"The Distance,\" a black-and-white trailer filmed at Brooklyn's Marcy Projects and narrated by Jay-Z's daughter Rumi Carter, ahead of the Feb. 14, 2027 halftime show."
 image: "/images/news/jay-z-super-bowl-lxi-trailer-the-distance.png"
 imageCaption: "Original RapKhronic editorial graphic. No third-party photos or artwork."

@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+const filters = [
+  { id: 'all', label: 'All' },
+  { id: 'stories', label: 'Stories' },
+  { id: 'news', label: 'News' },
+  { id: 'photos', label: 'Photo Essays' },
+  { id: 'media', label: 'Media' },
+];
+---
+<Base title="Search" description="Search RapKhronic stories, news, photo essays, videos and shorts by artist, venue or series.">
+  <section class="search-page wrap">
+    <header class="search-page-head">
+      <span class="kicker">Archive</span>
+      <h1 class="display">Search</h1>
+    </header>
+    <div class="search-page-ui" data-rks-root data-rks-page>
+      <div class="rks-field">
+        <span class="rks-field-icon"><Icon name="search" /></span>
+        <input type="search" data-rks-input placeholder="Search artists, stories, videos, venues…" aria-label="Search artists, stories, videos, venues" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" />
+        <button type="button" class="rks-clear" data-rks-clear hidden>Clear</button>
+      </div>
+      <div class="rks-filters" role="group" aria-label="Filter results">
+        {filters.map((f, i) => (
+          <button type="button" class:list={['rks-filter', { 'is-active': i === 0 }]} data-rks-filter={f.id} aria-pressed={i === 0 ? 'true' : 'false'}>{f.label}</button>
+        ))}
+      </div>
+      <p class="rks-status" data-rks-status aria-live="polite"></p>
+      <div class="rks-results" data-rks-results></div>
+    </div>
+  </section>
+</Base>
+<script>
+  function initSearchPage() {
+    const root = document.querySelector<HTMLElement>('[data-rks-page]');
+    if (!root || root.dataset.bound) return;
+    root.dataset.bound = '1';
+    const params = new URLSearchParams(location.search);
+    const start = () => {
+      const ui = (window as any).RKSearch.mount(root, {
+        limit: 60,
+        onChange: (q: string) => {
+          const u = new URL(location.href);
+          if (q) u.searchParams.set('q', q); else u.searchParams.delete('q');
+          history.replaceState(null, '', u.pathname + u.search);
+        },
+      });
+      ui.setQuery(params.get('q') || '');
+    };
+    if ((window as any).RKSearch) start();
+    else document.querySelector<HTMLScriptElement>('script[src="/search.js"]')?.addEventListener('load', start, { once: true });
+  }
+  initSearchPage();
+  document.addEventListener('astro:page-load', initSearchPage);
+</script>

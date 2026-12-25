@@ -2,7 +2,7 @@
 title: "Inside GR8NESS's \"Strings & Soul\""
 date: "2026-10-24"
 category: "Features"
-author: "RapKhronic Staff"
+author: "RapKhronic"
 excerpt: "An intimate acoustic night at Terrace Rooftop Lounge in Pompano Beach with Nadianicole, Gucciana, Waynella, and Gr8ness."
 image: "/images/strings-and-soul/cover-hero.jpg"
 imageLabel: "Nadianicole"

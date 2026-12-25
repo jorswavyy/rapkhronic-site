@@ -2,7 +2,7 @@
 title: "2026 Year-End Genre Crowns: Drake's Record 9th R&B/Hip-Hop Title, Bad Bunny & Tyla"
 date: "2026-12-13"
 category: "News"
-author: "RapKhronic Staff"
+author: "RapKhronic"
 excerpt: "Billboard's 2026 year-end charts crown Drake for a record ninth time, Bad Bunny for an eighth straight year, Tyla for a third straight year, and BTS with a first-ever group record."
 image: "/images/news/2026-year-end-genre-crowns.png"
 imageCaption: "Original RapKhronic editorial graphic. No third-party photos or artwork."

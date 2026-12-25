@@ -23,6 +23,7 @@ const socials = Object.entries(settings.socials).filter(([, v]) => v);
       <div class="header-socials">
         {socials.map(([k, v]) => <a href={v} target="_blank" rel="noopener" aria-label={k}><Icon name={k} /></a>)}
       </div>
+      <button type="button" class="search-btn" data-search-open aria-label="Search" aria-haspopup="dialog" aria-expanded="false" aria-controls="rkSearch"><Icon name="search" /></button>
       <a class="btn subscribe" href="/#join">Subscribe</a>
       <button class="menu-btn" id="menuBtn" aria-label="Open menu"><Icon name="menu" /></button>
     </div>
@@ -40,6 +41,7 @@ const socials = Object.entries(settings.socials).filter(([, v]) => v);
   <nav>
     <a href="/">Home</a>
     {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+    <button type="button" class="drawer-search" data-search-open aria-haspopup="dialog" aria-controls="rkSearch"><Icon name="search" /> Search</button>
   </nav>
   <div class="drawer-tagline">{settings.tagline}</div>
 </div>

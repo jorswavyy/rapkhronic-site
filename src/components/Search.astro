@@ -1,0 +1,115 @@
+---
+// Site-wide magazine search overlay. Opened by any [data-search-open] button, "/" or Cmd/Ctrl+K.
+import Icon from './Icon.astro';
+const filters = [
+  { id: 'all', label: 'All' },
+  { id: 'stories', label: 'Stories' },
+  { id: 'news', label: 'News' },
+  { id: 'photos', label: 'Photo Essays' },
+  { id: 'media', label: 'Media' },
+];
+---
+<div class="rks-overlay" id="rkSearch" hidden>
+  <div class="rks-backdrop" data-search-close></div>
+  <div class="rks-panel" role="dialog" aria-modal="true" aria-labelledby="rkSearchTitle" data-rks-root>
+    <div class="rks-head">
+      <span class="rks-kicker" id="rkSearchTitle">Search RapKhronic</span>
+      <button type="button" class="rks-close" data-search-close aria-label="Close search"><span aria-hidden="true">×</span><kbd>Esc</kbd></button>
+    </div>
+    <div class="rks-field">
+      <span class="rks-field-icon"><Icon name="search" /></span>
+      <input type="search" data-rks-input placeholder="Search artists, stories, videos, venues…" aria-label="Search artists, stories, videos, venues" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" />
+      <button type="button" class="rks-clear" data-rks-clear hidden>Clear</button>
+    </div>
+    <div class="rks-filters" role="group" aria-label="Filter results">
+      {filters.map((f, i) => (
+        <button type="button" class:list={['rks-filter', { 'is-active': i === 0 }]} data-rks-filter={f.id} aria-pressed={i === 0 ? 'true' : 'false'}>{f.label}</button>
+      ))}
+    </div>
+    <p class="rks-status" data-rks-status aria-live="polite"></p>
+    <div class="rks-results" data-rks-results></div>
+    <div class="rks-foot">
+      <span><kbd>/</kbd> or <kbd>Ctrl K</kbd> to search</span>
+      <a href="/search/" data-rks-all>Open full search page →</a>
+    </div>
+  </div>
+</div>
+<script is:inline src="/search.js" defer></script>
+<script>
+  function initOverlay() {
+    const overlay = document.getElementById('rkSearch') as HTMLElement | null;
+    if (!overlay || overlay.dataset.bound) return;
+    overlay.dataset.bound = '1';
+    const panel = overlay.querySelector<HTMLElement>('[data-rks-root]')!;
+    const allLink = overlay.querySelector<HTMLAnchorElement>('[data-rks-all]')!;
+    let ui: any = null;
+    let lastFocus: HTMLElement | null = null;
+
+    const boot = () => {
+      const start = () => {
+        if (!ui) {
+          ui = (window as any).RKSearch.mount(panel, {
+            limit: 24,
+            onChange: (q: string) => { allLink.href = q ? '/search/?q=' + encodeURIComponent(q) : '/search/'; },
+          });
+        }
+        ui.preload().catch(() => {});
+      };
+      if ((window as any).RKSearch) start();
+      else document.querySelector<HTMLScriptElement>('script[src="/search.js"]')?.addEventListener('load', start, { once: true });
+    };
+
+    const open = (prefill?: string) => {
+      const drawer = document.getElementById('drawer');
+      drawer?.classList.remove('open');
+      lastFocus = document.activeElement as HTMLElement;
+      overlay.hidden = false;
+      document.documentElement.classList.add('rks-lock');
+      boot();
+      const focusNow = () => {
+        if (!ui) return false;
+        if (prefill !== undefined) ui.setQuery(prefill);
+        else ui.render();
+        ui.focus();
+        return true;
+      };
+      if (!focusNow()) {
+        const t = window.setInterval(() => { if (focusNow()) window.clearInterval(t); }, 40);
+        window.setTimeout(() => window.clearInterval(t), 4000);
+      }
+      document.querySelectorAll('[data-search-open]').forEach((b) => b.setAttribute('aria-expanded', 'true'));
+    };
+    const close = () => {
+      if (overlay.hidden) return;
+      overlay.hidden = true;
+      document.documentElement.classList.remove('rks-lock');
+      document.querySelectorAll('[data-search-open]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+      lastFocus?.focus?.();
+    };
+
+    document.addEventListener('click', (e) => {
+      const t = e.target as HTMLElement;
+      const opener = t.closest('[data-search-open]');
+      if (opener) { e.preventDefault(); open(); return; }
+      if (t.closest('[data-search-close]')) close();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      const el = e.target as HTMLElement;
+      const typing = el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable);
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); overlay.hidden ? open() : close(); return; }
+      if (e.key === '/' && !typing && overlay.hidden && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); open(); return; }
+      if (e.key === 'Escape' && !overlay.hidden) { e.preventDefault(); close(); return; }
+      if (e.key === 'Tab' && !overlay.hidden) {
+        const f = Array.prototype.slice.call(panel.querySelectorAll('a[href], button:not([hidden]), input')) as HTMLElement[];
+        const vis = f.filter((n) => n.offsetParent !== null);
+        if (!vis.length) return;
+        const first = vis[0], last = vis[vis.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+  }
+  initOverlay();
+  document.addEventListener('astro:page-load', initOverlay);
+</script>

@@ -2,7 +2,7 @@
 title: "2027 Grammy Album of the Year: Breaking Down the Official 8-Nominee Ballot"
 date: "2026-12-19"
 category: "News"
-author: "RapKhronic Staff"
+author: "RapKhronic"
 excerpt: "Seven of the eight Album of the Year nominees are women, tying the 2024 record, with Bruno Mars the lone male contender. Voting members have until Jan. 7 to cast ballots."
 image: "/images/news/2027-grammy-album-of-the-year-ballot.png"
 imageCaption: "Original RapKhronic editorial graphic. No third-party photos or artwork."

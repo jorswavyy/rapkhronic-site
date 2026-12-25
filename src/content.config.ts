@@ -15,7 +15,7 @@ const articles = defineCollection({
   schema: z.object({
     ...common,
     category: z.string(),
-    author: z.string().default('RapKhronic Staff'),
+    author: z.string().default('RapKhronic'),
     excerpt: z.string(),
     image: z.string(),
     imageCaption: z.string().optional(),

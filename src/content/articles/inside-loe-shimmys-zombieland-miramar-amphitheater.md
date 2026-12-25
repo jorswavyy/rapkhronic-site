@@ -2,7 +2,7 @@
 title: "Inside Loe Shimmy's Zombieland"
 date: "2026-11-01"
 category: "Features"
-author: "RapKhronic Staff"
+author: "RapKhronic"
 excerpt: "Halloween chaos, heavyweight guests, and South Florida's biggest night at Miramar Amphitheater with Brent Faiyaz, Sexyy Red, BigXthaPlug, and Rob49."
 image: "/images/zombieland/cover-hero.jpg"
 imageCaption: "Loe Shimmy on the mic at Zombieland, Miramar Amphitheater. Photo: RapKhronic."

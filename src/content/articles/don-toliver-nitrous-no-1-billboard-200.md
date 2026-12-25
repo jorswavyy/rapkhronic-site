@@ -2,7 +2,7 @@
 title: "Don Toliver's \"NITROUS\" Hits No. 1 on the Billboard 200, His Second Chart-Topper of 2026"
 date: "2026-12-14"
 category: "News"
-author: "RapKhronic Staff"
+author: "RapKhronic"
 excerpt: "NITROUS debuted at No. 1 on the Billboard 200 with 207,000 equivalent album units, the best week of Don Toliver's career, making him the first solo act with two No. 1 albums in 2026."
 image: "/images/news/don-toliver-nitrous-no-1-billboard-200.png"
 imageCaption: "Original RapKhronic editorial graphic. No third-party photos or artwork."

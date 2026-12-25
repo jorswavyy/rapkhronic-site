@@ -2,7 +2,7 @@
 title: "Jeezy & Metro Boomin Reunite on \"Abominable\" 15 Years After \"The Real Is Back\""
 date: "2026-12-18"
 category: "News"
-author: "RapKhronic Staff"
+author: "RapKhronic"
 excerpt: "Jeezy and Metro Boomin released Abominable, a 10-track collaborative mixtape, 15 years after a teenage Metro produced \"Four\" on Jeezy's 2011 mixtape The Real Is Back."
 image: "/images/news/jeezy-metro-boomin-abominable.png"
 imageCaption: "Original RapKhronic editorial graphic. No third-party photos or artwork."

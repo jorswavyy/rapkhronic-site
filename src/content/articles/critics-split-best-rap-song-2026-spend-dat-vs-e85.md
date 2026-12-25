@@ -2,7 +2,7 @@
 title: "Critics Split on the Best Rap Song of 2026: Yung Miami's \"Spend Dat\" vs. Don Toliver's \"E85\""
 date: "2026-12-23"
 category: "News"
-author: "RapKhronic Staff"
+author: "RapKhronic"
 excerpt: "Billboard's staff picks crowned Yung Miami's \"Spend Dat,\" while Rolling Stone and VIBE's joint list put Don Toliver's \"E85\" on top. Only four songs made both top 10s."
 image: "/images/news/critics-split-best-rap-song-2026.png"
 imageCaption: "Original RapKhronic editorial graphic. No third-party photos or artwork."
