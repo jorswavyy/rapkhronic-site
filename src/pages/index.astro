@@ -156,7 +156,7 @@ const shortThumb = (s: any) => s.data.thumbnail || (youtubeId(s.data.url) ? `htt
         <h2>Stories <em>&amp; Features</em></h2>
         <a class="more" href="/stories/">All Stories →</a>
       </div>
-      <div class="cx-feature-grid">
+      <div class:list={["cx-feature-grid", { "cx-feature-grid-pair": stories.length === 2 }]}>
         {stories.map((a) => (
           <article class="cx-card">
             <a class="frame r-4-3" href={`/articles/${a.id}/`}>
@@ -191,7 +191,7 @@ const shortThumb = (s: any) => s.data.thumbnail || (youtubeId(s.data.url) ? `htt
           </div>
         </a>
         ) : (
-        <div class="cx-lens-grid">
+        <div class:list={["cx-lens-grid", { "cx-lens-pair": galleries.length === 2 }]}>
           {galleries.slice(0, 5).map((g, i) => (
             <a class:list={['cx-lens-item', { lead: i === 0 }]} href={`/photography/${g.id}/`}>
               <div class="frame"><img src={g.data.cover} alt="" loading="lazy" /></div>

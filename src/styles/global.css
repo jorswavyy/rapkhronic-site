@@ -837,3 +837,17 @@ body::before { height: 8px; background: linear-gradient(to bottom, #0A0A0A 0 3px
 @media (max-width: 900px) {
   .cx-lens-feature { grid-template-columns: 1fr; }
 }
+
+/* Two magazine stories on the homepage rail: equal side-by-side cards, no empty columns */
+.cx-feature-grid.cx-feature-grid-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* Two Through The Lens galleries: equal side-by-side 4:3 frames */
+.cx-lens-grid.cx-lens-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cx-lens-grid.cx-lens-pair .cx-lens-item.lead { grid-column: auto; grid-row: auto; }
+.cx-lens-grid.cx-lens-pair .cx-lens-item .frame,
+.cx-lens-grid.cx-lens-pair .cx-lens-item.lead .frame { aspect-ratio: 4 / 3; height: auto; }
+.cx-lens-grid.cx-lens-pair .cx-lens-item.lead .cx-lens-cap h3 { font-size: clamp(20px, 1.8vw, 28px); }
+@media (max-width: 700px) {
+  .cx-feature-grid.cx-feature-grid-pair,
+  .cx-lens-grid.cx-lens-pair { grid-template-columns: 1fr; }
+}
