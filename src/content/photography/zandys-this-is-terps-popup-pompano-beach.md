@@ -6,7 +6,7 @@ venue: "Terrace Rooftop Lounge"
 city: "Pompano Beach, FL"
 photographer: "RapKhronic"
 cover: "/images/zandys-popup/cover-hero.jpg"
-excerpt: "Gr8ness, FSO Pete, Sam1k and DJ No Limit at the Zandy's x This Is Terps ShopNGo pop-up, part of Sesh With Gr8ness, at Terrace Rooftop Lounge in Pompano Beach. 26coop was also in the building alongside Sam1k. Shot by RapKhronic."
+excerpt: "Broward County's underground scene came together for the Zandy's x This Is Terps ShopNGo Pop-Up, part of Sesh With Gr8ness, at Terrace Rooftop Lounge in Pompano Beach, with Gr8ness, FSO Pete, Sam1k and DJ No Limit. 26coop was also in the building alongside Sam1k. Shot by RapKhronic."
 featured: false
 sample: false
 draft: false
@@ -37,6 +37,8 @@ photos:
     caption: "Guests settle into the lounge at the Zandy's x This Is Terps ShopNGo Pop-Up."
 ---
 
-November 22, 2026, at Terrace Rooftop Lounge in Pompano Beach, Florida. Zandy's brought its ShopNGo pop-up together with This Is Terps, presented as part of Sesh With Gr8ness.
+On November 22, 2026, Broward County's underground music scene came together at Terrace Rooftop Lounge in Pompano Beach, Florida, for the [Zandy's](https://www.instagram.com/zndy.flavorlab/) x This Is Terps ShopNGo Pop-Up, presented as part of Sesh With Gr8ness. It was a night built for local talent to step up and showcase their artistry, with the room turned over to independent artists and the people who come out to hear them.
 
-RapKhronic arrived later in the evening, after the event had started early. The night still held sets from Gr8ness, FSO Pete and Sam1k, with DJ No Limit on the decks. 26coop was also in the building alongside Sam1k. It was a night full of energy at the lounge, carried by the performances on stage and the crowd in the room.
+Gr8ness, FSO Pete and Sam1k are among the names who have been putting in work across that local underground scene, and DJ No Limit anchored the room on the decks. 26coop was also in the building alongside Sam1k and the performing artists. Nights like this give independent artists the floor to perform their own records live and show the true character behind their music.
+
+RapKhronic arrived later in the evening, after the event had started early. The night still held sets from Gr8ness, FSO Pete and Sam1k, with DJ No Limit on the decks, and it stayed energized as a genuine showcase of Broward talent, with the performances on stage and the crowd in the room carrying the night. The photographs below follow that night through Terrace Rooftop Lounge, from the stage to the room.
