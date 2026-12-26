@@ -962,3 +962,19 @@ html.rks-lock, html.rks-lock body { overflow: hidden; }
   .search-page-ui .rks-thumb.is-short { width: 60px; }
   .search-page-ui .rks-title { font-size: 15px; }
 }
+
+/* Stories tabs: keep the longer "Through The Lens" tab fully visible on phones */
+@media (max-width: 480px) {
+  .page-head.stories-hub .subnav.tabs { gap: 0 12px; }
+  .page-head.stories-hub .subnav.tabs .tab { font-size: 11px; letter-spacing: .07em; }
+}
+/* Stories > Through The Lens heading: keep it on one line on phones, link drops below right */
+@media (max-width: 600px) {
+  .stories-photos .section-head { flex-wrap: wrap; row-gap: 8px; }
+  .stories-photos .section-head h2 { flex: 1 1 100%; white-space: nowrap; font-size: clamp(30px, 10vw, 40px); }
+  .stories-photos .section-head .more { margin-left: auto; }
+}
+@media (max-width: 340px) {
+  .page-head.stories-hub .subnav.tabs { gap: 0 8px; }
+  .page-head.stories-hub .subnav.tabs .tab { font-size: 10.5px; letter-spacing: .04em; }
+}

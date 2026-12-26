@@ -66,7 +66,7 @@ export const GET: APIRoute = async () => {
     items.push({
       title: d.title,
       excerpt: d.excerpt ?? '',
-      badge: 'PHOTO ESSAY',
+      badge: 'THROUGH THE LENS',
       group: 'photos',
       date: iso(d.date),
       dateLabel: fmtDate(d.date),

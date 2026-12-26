@@ -26,10 +26,10 @@ const tabs = [
   ...(features.length ? [{ id: 'features', label: 'Features' }] : []),
   ...(interviews.length ? [{ id: 'interviews', label: 'Interviews' }] : []),
   ...(reviews.length ? [{ id: 'reviews', label: 'Reviews' }] : []),
-  ...(galleries.length ? [{ id: 'photos', label: 'Photo Essays' }] : []),
+  ...(galleries.length ? [{ id: 'photos', label: 'Through The Lens' }] : []),
 ];
 ---
-<Base title="Stories" description="The RapKhronic magazine desk: cover stories, features, artist profiles and photo essays.">
+<Base title="Stories" description="The RapKhronic magazine desk: cover stories, features, artist profiles and Through The Lens photography.">
   <section class="page-head compact-head stories-hub">
     <div class="wrap">
       <div class="crumbs"><a href="/">Home</a><span>/</span>Stories</div>
@@ -127,12 +127,12 @@ const tabs = [
     {galleries.length > 0 && (
       <section class="section stories-hub stories-band stories-photos" data-block="photos" id="photos">
         <div class="wrap">
-          <SectionHead title="Photo" accent="Essays" href="/photography/" more="All photography" />
+          <SectionHead title="Through The" accent="Lens" href="/photography/" more="All photography" />
           {galleries.length === 1 ? (
             <a class="story-lead photo-essay-lead" href={`/photography/${galleries[0].id}/`}>
               <div class="frame photo-essay-frame">
                 <img src={galleries[0].data.cover} alt="" loading="lazy" />
-                <div class="badges"><span class="tag">Photo Essay</span><Sample show={galleries[0].data.sample} /></div>
+                <div class="badges"><span class="tag">Through The Lens</span><Sample show={galleries[0].data.sample} /></div>
               </div>
               <div class="story-lead-body">
                 <span class="kicker">Through The Lens</span>
@@ -148,7 +148,7 @@ const tabs = [
                 <a class="card photo-essay-card" href={`/photography/${g.id}/`}>
                   <div class="frame r-4-3">
                     <img src={g.data.cover} alt="" loading="lazy" />
-                    <div class="badges"><span class="tag">Photo Essay</span><Sample show={g.data.sample} /></div>
+                    <div class="badges"><span class="tag">Through The Lens</span><Sample show={g.data.sample} /></div>
                   </div>
                   <h3>{g.data.title}</h3>
                   <div class="meta">{[g.data.venue, g.data.city].filter(Boolean).join(' · ')} · {fmtDate(g.data.date)}</div>

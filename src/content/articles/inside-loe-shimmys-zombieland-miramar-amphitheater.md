@@ -64,4 +64,4 @@ BigXthaPlug commanded the stage through thick blue smoke and twin spotlights, wh
 
 By the end of the night, Zombieland had delivered exactly what it promised: an experience that brought the world of Loe Shimmy to life. From the haunted-house thrills to the costume contest, from the green fog to the blue smoke, Halloween at Miramar belonged to Zombieland.
 
-See every frame from the night in our Through The Lens photo essay: [Loe Shimmy's Zombieland — Miramar Amphitheater](/photography/loe-shimmy-zombieland-miramar-amphitheater/).
+See every frame from the night in our Through The Lens gallery: [Loe Shimmy's Zombieland — Miramar Amphitheater](/photography/loe-shimmy-zombieland-miramar-amphitheater/).

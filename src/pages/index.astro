@@ -177,13 +177,13 @@ const shortThumb = (s: any) => s.data.thumbnail || (youtubeId(s.data.url) ? `htt
       <div class="wrap">
         <div class="section-head">
           <h2>Through <em>The Lens</em></h2>
-          <a class="more" href="/stories/?filter=photos">All Photo Essays →</a>
+          <a class="more" href="/stories/?filter=photos">View All →</a>
         </div>
         {galleries.length === 1 ? (
         <a class="cx-lens-feature" href={`/photography/${galleries[0].id}/`}>
           <div class="frame cx-lens-feature-frame"><img src={galleries[0].data.cover} alt="" loading="lazy" /></div>
           <div class="cx-lens-feature-body">
-            <span class="kicker">Photo Essay · {galleries[0].data.category}</span>
+            <span class="kicker">Through The Lens · {galleries[0].data.category}</span>
             <h3 class="display">{galleries[0].data.title}</h3>
             {galleries[0].data.excerpt && <p>{galleries[0].data.excerpt}</p>}
             <span class="meta">{[galleries[0].data.venue, galleries[0].data.city, fmtDate(galleries[0].data.date)].filter(Boolean).join(' · ')}</span>

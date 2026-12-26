@@ -61,4 +61,4 @@ Among the details at the front of the stage were custom "Ladies Love Gr8ness" ro
 
 Nothing felt forced. Nothing felt rehearsed. Everything flowed naturally, creating an ambience that was intimate, soulful, and full of life. It was a reminder that sometimes, the most powerful moments in music aren't about the production or the stage, but about the people, the passion, and the feeling shared in the room.
 
-See every frame from the night in our Through The Lens photo essay: [GR8NESS Presents: Strings & Soul — Terrace Rooftop Lounge](/photography/gr8ness-strings-and-soul-pompano-beach/).
+See every frame from the night in our Through The Lens gallery: [GR8NESS Presents: Strings & Soul — Terrace Rooftop Lounge](/photography/gr8ness-strings-and-soul-pompano-beach/).
